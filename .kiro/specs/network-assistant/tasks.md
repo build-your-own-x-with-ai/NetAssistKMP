@@ -338,7 +338,7 @@
     - Handle platform-specific layout adjustments
     - _Requirements: All_
 
-  - [-] 11.7 Commit changes to Git
+  - [x] 11.7 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add complete UI components with Compose Multiplatform"`
 
