@@ -212,12 +212,12 @@
     - **Property 23: Received data is written to file when enabled**
     - **Validates: Requirements 7.5**
 
-  - [-] 7.6 Commit changes to Git
+  - [x] 7.6 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add log management with file logging support"`
 
 - [ ] 8. Implement statistics tracking
-  - [ ] 8.1 Create StatisticsManager class
+  - [x] 8.1 Create StatisticsManager class
     - Implement RX counter increment
     - Implement TX counter increment
     - Implement reset function
@@ -235,7 +235,7 @@
     - **Property 28: Statistics reset zeros counters**
     - **Validates: Requirements 9.3**
 
-  - [ ] 8.5 Commit changes to Git
+  - [-] 8.5 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add statistics tracking with RX/TX counters"`
 
