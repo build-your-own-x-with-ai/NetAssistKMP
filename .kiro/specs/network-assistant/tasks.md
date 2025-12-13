@@ -235,12 +235,12 @@
     - **Property 28: Statistics reset zeros counters**
     - **Validates: Requirements 9.3**
 
-  - [-] 8.5 Commit changes to Git
+  - [x] 8.5 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add statistics tracking with RX/TX counters"`
 
 - [ ] 9. Implement ViewModel
-  - [ ] 9.1 Create NetworkAssistantViewModel
+  - [x] 9.1 Create NetworkAssistantViewModel
     - Initialize UI state with default values
     - Implement protocol selection logic
     - Implement configuration update logic
@@ -284,7 +284,7 @@
     - **Property 18: Connection state changes are logged**
     - **Validates: Requirements 6.4**
 
-  - [ ] 9.10 Commit changes to Git
+  - [-] 9.10 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add NetworkAssistantViewModel with complete business logic"`
 
