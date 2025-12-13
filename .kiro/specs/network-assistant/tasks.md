@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [-] 1. Set up project dependencies and core data models
+- [x] 1. Set up project dependencies and core data models
   - Add kotlinx-coroutines-core and kotlinx-datetime dependencies to shared module
   - Add Kotest property testing dependencies for testing
   - Create ProtocolType, DataMode, Direction enums
@@ -15,30 +15,30 @@
   - Test NetworkStatistics calculations
   - _Requirements: 1.1, 2.1, 2.2, 6.1, 9.1, 9.2_
 
-- [-] 1.2 Commit changes to Git
+- [x] 1.2 Commit changes to Git
   - Run `git add .`
   - Run `git commit -m "feat: add core data models and enums"`
 
 - [ ] 2. Implement input validation utilities
-  - [ ] 2.1 Create IP address validation function
+  - [x] 2.1 Create IP address validation function
     - Implement IPv4 format validation
     - Handle edge cases (0.0.0.0, 255.255.255.255, localhost)
     - _Requirements: 2.1, 2.3, 2.5_
 
-  - [ ] 2.2 Write property test for IP validation
+  - [x] 2.2 Write property test for IP validation
     - **Property 2: Valid IP addresses are accepted**
     - **Validates: Requirements 2.1, 2.3, 2.5**
 
-  - [ ] 2.3 Create port number validation function
+  - [x] 2.3 Create port number validation function
     - Implement range validation (1-65535)
     - Handle edge cases (boundary values)
     - _Requirements: 2.2, 2.4, 2.6_
 
-  - [ ] 2.4 Write property test for port validation
+  - [x] 2.4 Write property test for port validation
     - **Property 3: Valid port numbers are accepted**
     - **Validates: Requirements 2.2, 2.4, 2.6**
 
-  - [ ] 2.5 Commit changes to Git
+  - [-] 2.5 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add input validation utilities with property tests"`
 
