@@ -178,7 +178,7 @@
     - **Property 8: Connection failures are logged**
     - **Validates: Requirements 3.5**
 
-  - [-] 5.10 Commit changes to Git
+  - [x] 5.10 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add network service layer with UDP, TCP Server, and TCP Client"`
 
@@ -188,7 +188,7 @@
   - Run `git commit -m "checkpoint: network services complete and tested"`
 
 - [ ] 7. Implement log management
-  - [ ] 7.1 Create LogManager class
+  - [x] 7.1 Create LogManager class
     - Implement add log entry with timestamp generation
     - Implement log size limiting (max 10000 entries)
     - Implement log formatting with mode indicators
@@ -203,7 +203,7 @@
     - **Property 19: Log size is bounded**
     - **Validates: Requirements 6.5**
 
-  - [ ] 7.4 Implement file logging functionality
+  - [x] 7.4 Implement file logging functionality
     - Create file writer for received data
     - Handle file I/O errors gracefully
     - _Requirements: 7.5_
@@ -212,7 +212,7 @@
     - **Property 23: Received data is written to file when enabled**
     - **Validates: Requirements 7.5**
 
-  - [ ] 7.6 Commit changes to Git
+  - [-] 7.6 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add log management with file logging support"`
 
