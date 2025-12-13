@@ -181,12 +181,12 @@
     - Run `git add .`
     - Run `git commit -m "feat: add network service layer with UDP, TCP Server, and TCP Client"`
 
-- [ ] 6. Checkpoint - Ensure network services are working
+- [x] 6. Checkpoint - Ensure network services are working
   - Ensure all tests pass, ask the user if questions arise.
   - Run `git add .`
   - Run `git commit -m "checkpoint: network services complete and tested"`
 
-- [ ] 7. Implement log management
+- [x] 7. Implement log management
   - [x] 7.1 Create LogManager class
     - Implement add log entry with timestamp generation
     - Implement log size limiting (max 10000 entries)
@@ -194,11 +194,11 @@
     - Implement clear log function
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 7.3_
 
-  - [ ] 7.2 Write property test for timestamp format
+  - [x] 7.2 Write property test for timestamp format
     - **Property 17: Timestamp format is consistent**
     - **Validates: Requirements 6.1**
 
-  - [ ] 7.3 Write property test for log size bounding
+  - [x] 7.3 Write property test for log size bounding
     - **Property 19: Log size is bounded**
     - **Validates: Requirements 6.5**
 
@@ -207,7 +207,7 @@
     - Handle file I/O errors gracefully
     - _Requirements: 7.5_
 
-  - [ ] 7.5 Write property test for file logging
+  - [x] 7.5 Write property test for file logging
     - **Property 23: Received data is written to file when enabled**
     - **Validates: Requirements 7.5**
 
@@ -215,22 +215,22 @@
     - Run `git add .`
     - Run `git commit -m "feat: add log management with file logging support"`
 
-- [ ] 8. Implement statistics tracking
+- [x] 8. Implement statistics tracking
   - [x] 8.1 Create StatisticsManager class
     - Implement RX counter increment
     - Implement TX counter increment
     - Implement reset function
     - _Requirements: 9.1, 9.2, 9.3_
 
-  - [ ] 8.2 Write property test for RX counter
+  - [x] 8.2 Write property test for RX counter
     - **Property 26: RX counter increments by received bytes**
     - **Validates: Requirements 9.1**
 
-  - [ ] 8.3 Write property test for TX counter
+  - [x] 8.3 Write property test for TX counter
     - **Property 27: TX counter increments by sent bytes**
     - **Validates: Requirements 9.2**
 
-  - [ ] 8.4 Write property test for statistics reset
+  - [x] 8.4 Write property test for statistics reset
     - **Property 28: Statistics reset zeros counters**
     - **Validates: Requirements 9.3**
 

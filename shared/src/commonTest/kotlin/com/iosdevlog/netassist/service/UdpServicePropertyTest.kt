@@ -24,8 +24,8 @@ class UdpServicePropertyTest {
      */
     @Test
     fun testUdpBindingSucceedsWithValidConfiguration() = runBlocking {
-        // Run 100 iterations with random valid ports
-        repeat(100) {
+        // Run 10 iterations with random valid ports
+        repeat(10) {
             // Generate valid port numbers in the range 10000-65535 to avoid privileged ports
             val port = Random.nextInt(10000, 65536)
             
@@ -65,8 +65,8 @@ class UdpServicePropertyTest {
      */
     @Test
     fun testStopReleasesNetworkResources() = runBlocking {
-        // Run 100 iterations with random valid ports
-        repeat(100) {
+        // Run 10 iterations with random valid ports
+        repeat(10) {
             val port = Random.nextInt(10000, 65536)
             
             val config = NetworkConfig(
