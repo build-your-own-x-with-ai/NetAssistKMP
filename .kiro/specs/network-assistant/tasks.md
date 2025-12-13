@@ -38,30 +38,30 @@
     - **Property 3: Valid port numbers are accepted**
     - **Validates: Requirements 2.2, 2.4, 2.6**
 
-  - [-] 2.5 Commit changes to Git
+  - [x] 2.5 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add input validation utilities with property tests"`
 
 - [ ] 3. Implement data encoding and decoding utilities
-  - [ ] 3.1 Create ASCII encoder/decoder
+  - [x] 3.1 Create ASCII encoder/decoder
     - Implement string to ByteArray conversion
     - Implement ByteArray to string conversion
     - _Requirements: 4.4, 5.4, 7.1, 8.1_
 
-  - [ ] 3.2 Create HEX encoder/decoder
+  - [x] 3.2 Create HEX encoder/decoder
     - Implement hex string parsing to ByteArray
     - Implement ByteArray to space-separated hex string
     - _Requirements: 4.5, 5.5, 7.2, 8.2_
 
-  - [ ] 3.3 Write property test for ASCII round trip
+  - [x] 3.3 Write property test for ASCII round trip
     - **Property 12: ASCII encoding round trip**
     - **Validates: Requirements 4.4, 5.4, 7.1, 8.1**
 
-  - [ ] 3.4 Write property test for HEX round trip
+  - [x] 3.4 Write property test for HEX round trip
     - **Property 13: HEX encoding round trip**
     - **Validates: Requirements 4.5, 5.5, 7.2, 8.2**
 
-  - [ ] 3.5 Commit changes to Git
+  - [-] 3.5 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add ASCII and HEX encoding/decoding with property tests"`
 
