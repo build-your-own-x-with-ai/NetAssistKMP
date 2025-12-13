@@ -343,7 +343,7 @@
     - Run `git commit -m "feat: add complete UI components with Compose Multiplatform"`
 
 - [ ] 12. Implement send/receive settings features
-  - [ ] 12.1 Implement auto line break functionality
+  - [x] 12.1 Implement auto line break functionality
     - Modify receive handler to append newlines when enabled
     - _Requirements: 7.4_
 
@@ -351,7 +351,7 @@
     - **Property 22: Auto line break adds newlines**
     - **Validates: Requirements 7.4**
 
-  - [ ] 12.3 Implement log mode prefix functionality
+  - [x] 12.3 Implement log mode prefix functionality
     - Modify log formatter to add mode indicators when enabled
     - _Requirements: 7.3_
 
@@ -359,7 +359,7 @@
     - **Property 21: Log mode prefix is added when enabled**
     - **Validates: Requirements 7.3**
 
-  - [ ] 12.5 Implement HEX display formatting
+  - [x] 12.5 Implement HEX display formatting
     - Ensure HEX values are space-separated
     - _Requirements: 7.2_
 
@@ -367,7 +367,7 @@
     - **Property 20: HEX display uses space-separated format**
     - **Validates: Requirements 7.2**
 
-  - [ ] 12.7 Implement auto parse file functionality
+  - [x] 12.7 Implement auto parse file functionality
     - Detect file paths in send field
     - Read file contents and send
     - Handle file not found errors
@@ -377,7 +377,7 @@
     - **Property 24: File contents are transmitted when auto parse enabled**
     - **Validates: Requirements 8.3**
 
-  - [ ] 12.9 Implement AT command auto return functionality
+  - [x] 12.9 Implement AT command auto return functionality
     - Append CR+LF to sent messages when enabled
     - _Requirements: 8.4_
 
@@ -385,7 +385,7 @@
     - **Property 25: CR+LF is appended when AT command mode enabled**
     - **Validates: Requirements 8.4**
 
-  - [ ] 12.11 Commit changes to Git
+  - [-] 12.11 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add send/receive settings features"`
 

@@ -90,9 +90,14 @@ class NetworkAssistantViewModel {
                 receiveJob = viewModelScope.launch {
                     currentService?.receivedData?.collect { receivedData ->
                         // Decode based on receive mode
-                        val decodedData = when (_uiState.value.receiveMode) {
+                        var decodedData = when (_uiState.value.receiveMode) {
                             DataMode.ASCII -> decodeAscii(receivedData.data)
                             DataMode.HEX -> decodeHex(receivedData.data)
+                        }
+                        
+                        // Add auto line break if enabled
+                        if (_uiState.value.receiveSettings.autoLineBreak) {
+                            decodedData += "\n"
                         }
                         
                         // Add to log
@@ -166,23 +171,40 @@ class NetworkAssistantViewModel {
     fun sendData(data: String) {
         viewModelScope.launch {
             try {
+                var dataToSend = data
+                
+                // Auto parse file if enabled and data looks like a file path
+                if (_uiState.value.sendSettings.autoParseFile && data.isNotEmpty()) {
+                    try {
+                        val fileReader = com.iosdevlog.netassist.util.FileReader()
+                        dataToSend = fileReader.readFile(data)
+                        logManager.addLogEntry(Direction.SYSTEM, "Loaded file: $data")
+                    } catch (e: Exception) {
+                        // If file reading fails, use the original data
+                        logManager.addLogEntry(
+                            Direction.SYSTEM,
+                            "File not found or error reading: ${e.message}"
+                        )
+                    }
+                }
+                
                 // Encode based on send mode
                 val encodedData = when (_uiState.value.sendMode) {
                     DataMode.ASCII -> {
-                        var text = data
+                        var text = dataToSend
                         // Add CR+LF if AT command mode is enabled
                         if (_uiState.value.sendSettings.atCommandAutoReturn) {
                             text += "\r\n"
                         }
                         encodeAscii(text)
                     }
-                    DataMode.HEX -> encodeHex(data)
+                    DataMode.HEX -> encodeHex(dataToSend)
                 }
                 
                 currentService?.send(encodedData)
                 
                 // Log sent data
-                logManager.addLogEntry(Direction.SEND, data)
+                logManager.addLogEntry(Direction.SEND, dataToSend)
                 
                 // Update statistics
                 statisticsManager.incrementTxBytes(encodedData.size)
