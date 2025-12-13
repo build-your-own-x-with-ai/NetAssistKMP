@@ -280,6 +280,17 @@ class NetworkAssistantViewModel {
         }
     }
     
+    fun updateReceiveSettings(settings: ReceiveSettings) {
+        _uiState.update { it.copy(receiveSettings = settings) }
+        
+        // Handle file logging enable/disable
+        if (settings.saveToFile && settings.filePath.isNotEmpty()) {
+            enableFileSaving(true, settings.filePath)
+        } else if (!settings.saveToFile) {
+            enableFileSaving(false)
+        }
+    }
+    
     fun cleanup() {
         receiveJob?.cancel()
         stateJob?.cancel()

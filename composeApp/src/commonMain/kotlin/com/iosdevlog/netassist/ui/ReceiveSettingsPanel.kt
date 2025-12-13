@@ -1,0 +1,144 @@
+package com.iosdevlog.netassist.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.iosdevlog.netassist.model.DataMode
+import com.iosdevlog.netassist.model.ReceiveSettings
+
+/**
+ * Panel for configuring receive settings
+ * Requirements: 5.4, 5.5, 7.1, 7.2, 7.3, 7.4, 7.5
+ */
+@Composable
+fun ReceiveSettingsPanel(
+    receiveMode: DataMode,
+    onReceiveModeChange: (DataMode) -> Unit,
+    receiveSettings: ReceiveSettings,
+    onReceiveSettingsChange: (ReceiveSettings) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        elevation = 4.dp
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(
+                text = "Receive Settings",
+                style = MaterialTheme.typography.h6
+            )
+            
+            // Receive mode selector (ASCII/HEX)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Receive Mode:")
+                
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Button(
+                        onClick = { onReceiveModeChange(DataMode.ASCII) },
+                        colors = ButtonDefaults.buttonColors(
+                            backgroundColor = if (receiveMode == DataMode.ASCII) 
+                                MaterialTheme.colors.primary 
+                            else 
+                                MaterialTheme.colors.surface
+                        )
+                    ) {
+                        Text("ASCII")
+                    }
+                    
+                    Button(
+                        onClick = { onReceiveModeChange(DataMode.HEX) },
+                        colors = ButtonDefaults.buttonColors(
+                            backgroundColor = if (receiveMode == DataMode.HEX) 
+                                MaterialTheme.colors.primary 
+                            else 
+                                MaterialTheme.colors.surface
+                        )
+                    ) {
+                        Text("HEX")
+                    }
+                }
+            }
+            
+            Divider()
+            
+            // Show log in mode format checkbox
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Checkbox(
+                    checked = receiveSettings.showLogInModeFormat,
+                    onCheckedChange = { 
+                        onReceiveSettingsChange(
+                            receiveSettings.copy(showLogInModeFormat = it)
+                        )
+                    }
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Show log in mode format")
+            }
+            
+            // Auto line break on receive checkbox
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Checkbox(
+                    checked = receiveSettings.autoLineBreak,
+                    onCheckedChange = { 
+                        onReceiveSettingsChange(
+                            receiveSettings.copy(autoLineBreak = it)
+                        )
+                    }
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Auto line break on receive")
+            }
+            
+            // Save received to file checkbox and file path input
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Checkbox(
+                    checked = receiveSettings.saveToFile,
+                    onCheckedChange = { 
+                        onReceiveSettingsChange(
+                            receiveSettings.copy(saveToFile = it)
+                        )
+                    }
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Save received to file")
+            }
+            
+            // File path input (only shown when save to file is enabled)
+            if (receiveSettings.saveToFile) {
+                OutlinedTextField(
+                    value = receiveSettings.filePath,
+                    onValueChange = { 
+                        onReceiveSettingsChange(
+                            receiveSettings.copy(filePath = it)
+                        )
+                    },
+                    label = { Text("File Path") },
+                    placeholder = { Text("/path/to/output.log") },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true
+                )
+            }
+        }
+    }
+}

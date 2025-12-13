@@ -56,6 +56,16 @@ fun NetworkAssistantScreen(
         
         Spacer(modifier = Modifier.height(16.dp))
         
+        // Receive settings panel
+        ReceiveSettingsPanel(
+            receiveMode = uiState.receiveMode,
+            onReceiveModeChange = { viewModel.updateReceiveMode(it) },
+            receiveSettings = uiState.receiveSettings,
+            onReceiveSettingsChange = { viewModel.updateReceiveSettings(it) }
+        )
+        
+        Spacer(modifier = Modifier.height(16.dp))
+        
         // Log view
         DataLogView(
             logEntries = uiState.logEntries,
