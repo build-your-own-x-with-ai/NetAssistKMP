@@ -440,7 +440,7 @@
     - Verify statistics updated
     - _Requirements: 3.3, 4.2, 5.3, 6.1-6.3, 9.1, 9.2_
 
-  - [-] 14.5 Commit changes to Git
+  - [x] 14.5 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "test: add cross-platform integration tests"`
 

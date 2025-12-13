@@ -176,8 +176,7 @@ class NetworkAssistantViewModel {
                 // Auto parse file if enabled and data looks like a file path
                 if (_uiState.value.sendSettings.autoParseFile && data.isNotEmpty()) {
                     try {
-                        val fileReader = com.iosdevlog.netassist.util.FileReader()
-                        dataToSend = fileReader.readFile(data)
+                        dataToSend = com.iosdevlog.netassist.util.FileReader.readFile(data)
                         logManager.addLogEntry(Direction.SYSTEM, "Loaded file: $data")
                     } catch (e: Exception) {
                         // If file reading fails, use the original data
