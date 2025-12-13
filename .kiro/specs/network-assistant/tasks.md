@@ -123,17 +123,17 @@
     - Handle iOS-specific threading
     - _Requirements: 3.3, 10.2_
 
-  - [-] 4.13 Commit changes to Git
+  - [x] 4.13 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add platform-specific socket implementations (expect/actual)"`
 
 - [ ] 5. Implement network service layer
-  - [ ] 5.1 Create NetworkService interface
+  - [x] 5.1 Create NetworkService interface
     - Define start, stop, send functions
     - Define receivedData and connectionState flows
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 4.2, 5.1, 5.2, 5.3_
 
-  - [ ] 5.2 Implement UdpService
+  - [x] 5.2 Implement UdpService
     - Implement start with bind operation
     - Implement send operation
     - Implement receive flow
@@ -149,7 +149,7 @@
     - **Property 7: Stop releases network resources**
     - **Validates: Requirements 3.4**
 
-  - [ ] 5.5 Implement TcpServerService
+  - [x] 5.5 Implement TcpServerService
     - Implement start with listen operation
     - Implement accept connections flow
     - Implement send to connected clients
@@ -162,7 +162,7 @@
     - **Property 5: TCP Server listening succeeds with valid configuration**
     - **Validates: Requirements 3.2**
 
-  - [ ] 5.7 Implement TcpClientService
+  - [x] 5.7 Implement TcpClientService
     - Implement start with connect operation
     - Implement send operation
     - Implement receive flow
@@ -178,7 +178,7 @@
     - **Property 8: Connection failures are logged**
     - **Validates: Requirements 3.5**
 
-  - [ ] 5.10 Commit changes to Git
+  - [-] 5.10 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add network service layer with UDP, TCP Server, and TCP Client"`
 
