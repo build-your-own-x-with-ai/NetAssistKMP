@@ -251,35 +251,35 @@
     - Wire up network service callbacks to UI state updates
     - _Requirements: 1.1, 1.2, 2.1-2.6, 3.1-3.5, 4.1-4.5, 5.1-5.5, 6.1-6.5, 9.1-9.5_
 
-  - [ ] 9.2 Write property test for protocol selection
+  - [x] 9.2 Write property test for protocol selection
     - **Property 1: Protocol selection updates configuration panel**
     - **Validates: Requirements 1.2**
 
-  - [ ] 9.3 Write property test for send button state
+  - [x] 9.3 Write property test for send button state
     - **Property 9: Send button enabled with active connection and data**
     - **Validates: Requirements 4.1**
 
-  - [ ] 9.4 Write property test for data transmission
+  - [x] 9.4 Write property test for data transmission
     - **Property 10: Data transmission occurs on send**
     - **Validates: Requirements 4.2**
 
-  - [ ] 9.5 Write property test for sent data logging
+  - [x] 9.5 Write property test for sent data logging
     - **Property 11: Sent data is logged with timestamp**
     - **Validates: Requirements 4.3, 6.2**
 
-  - [ ] 9.6 Write property test for received UDP data logging
+  - [x] 9.6 Write property test for received UDP data logging
     - **Property 14: Received UDP data is logged with timestamp**
     - **Validates: Requirements 5.1, 6.3**
 
-  - [ ] 9.7 Write property test for received TCP Server data logging
+  - [x] 9.7 Write property test for received TCP Server data logging
     - **Property 15: Received TCP Server data is logged with client address**
     - **Validates: Requirements 5.2, 6.3**
 
-  - [ ] 9.8 Write property test for received TCP Client data logging
+  - [x] 9.8 Write property test for received TCP Client data logging
     - **Property 16: Received TCP Client data is logged with timestamp**
     - **Validates: Requirements 5.3, 6.3**
 
-  - [ ] 9.9 Write property test for connection state logging
+  - [x] 9.9 Write property test for connection state logging
     - **Property 18: Connection state changes are logged**
     - **Validates: Requirements 6.4**
 
@@ -581,7 +581,7 @@
     - Run `git add .`
     - Run `git commit -m "feat: add ReceiveSettingsPanel UI component"`
 
-- [ ] 19. Final checkpoint - Ensure all tests pass
+- [-] 19. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
   - Run `git add .`
   - Run `git commit -m "chore: final checkpoint - all features complete"`
