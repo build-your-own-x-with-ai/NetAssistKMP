@@ -385,27 +385,27 @@
     - **Property 25: CR+LF is appended when AT command mode enabled**
     - **Validates: Requirements 8.4**
 
-  - [-] 12.11 Commit changes to Git
+  - [x] 12.11 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add send/receive settings features"`
 
 - [ ] 13. Implement platform-specific UI entry points
-  - [ ] 13.1 Update Android MainActivity
+  - [x] 13.1 Update Android MainActivity
     - Set up Compose content with NetworkAssistantScreen
     - Initialize ViewModel
     - _Requirements: 10.1_
 
-  - [ ] 13.2 Update iOS MainViewController
+  - [x] 13.2 Update iOS MainViewController
     - Set up Compose content with NetworkAssistantScreen
     - Initialize ViewModel
     - _Requirements: 10.2_
 
-  - [ ] 13.3 Update JVM main function
+  - [x] 13.3 Update JVM main function
     - Set up Compose Desktop window with NetworkAssistantScreen
     - Initialize ViewModel
     - _Requirements: 10.3_
 
-  - [ ] 13.4 Commit changes to Git
+  - [-] 13.4 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add platform-specific UI entry points for Android, iOS, and JVM"`
 
