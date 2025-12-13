@@ -21,7 +21,7 @@ fun NetworkAssistantScreen(
     ) {
         Text(
             text = "Network Assistant",
-            style = MaterialTheme.typography.h4,
+            style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.padding(bottom = 16.dp)
         )
         
@@ -95,10 +95,10 @@ fun ProtocolSelector(
             Button(
                 onClick = { onProtocolSelected(protocol) },
                 colors = ButtonDefaults.buttonColors(
-                    backgroundColor = if (selectedProtocol == protocol) 
-                        MaterialTheme.colors.primary 
+                    containerColor = if (selectedProtocol == protocol) 
+                        MaterialTheme.colorScheme.primary 
                     else 
-                        MaterialTheme.colors.surface
+                        MaterialTheme.colorScheme.surface
                 )
             ) {
                 Text(protocol.name.replace("_", " "))

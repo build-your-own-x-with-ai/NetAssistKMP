@@ -238,7 +238,7 @@
     - Run `git add .`
     - Run `git commit -m "feat: add statistics tracking with RX/TX counters"`
 
-- [ ] 9. Implement ViewModel
+- [x] 9. Implement ViewModel
   - [x] 9.1 Create NetworkAssistantViewModel
     - Initialize UI state with default values
     - Implement protocol selection logic
@@ -581,7 +581,7 @@
     - Run `git add .`
     - Run `git commit -m "feat: add ReceiveSettingsPanel UI component"`
 
-- [-] 19. Final checkpoint - Ensure all tests pass
+- [x] 19. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
   - Run `git add .`
   - Run `git commit -m "chore: final checkpoint - all features complete"`

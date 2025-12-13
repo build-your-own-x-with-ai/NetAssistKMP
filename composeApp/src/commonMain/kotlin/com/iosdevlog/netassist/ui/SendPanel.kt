@@ -18,10 +18,10 @@ fun SendPanel(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        elevation = 4.dp
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("Send Data", style = MaterialTheme.typography.h6)
+            Text("Send Data", style = MaterialTheme.typography.titleLarge)
             
             Spacer(modifier = Modifier.height(8.dp))
             
@@ -33,10 +33,10 @@ fun SendPanel(
                     Button(
                         onClick = { onSendModeChange(mode) },
                         colors = ButtonDefaults.buttonColors(
-                            backgroundColor = if (sendMode == mode) 
-                                MaterialTheme.colors.primary 
+                            containerColor = if (sendMode == mode) 
+                                MaterialTheme.colorScheme.primary 
                             else 
-                                MaterialTheme.colors.surface
+                                MaterialTheme.colorScheme.surface
                         )
                     ) {
                         Text(mode.name)

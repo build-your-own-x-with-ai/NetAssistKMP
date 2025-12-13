@@ -24,10 +24,10 @@ fun ConfigurationPanel(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        elevation = 4.dp
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("Configuration", style = MaterialTheme.typography.h6)
+            Text("Configuration", style = MaterialTheme.typography.titleLarge)
             
             Spacer(modifier = Modifier.height(8.dp))
             
@@ -109,7 +109,7 @@ fun ConfigurationPanel(
                     is ConnectionState.Listening -> "Status: Listening on port ${connectionState.port}"
                     is ConnectionState.Error -> "Status: Error - ${connectionState.message}"
                 },
-                style = MaterialTheme.typography.body2
+                style = MaterialTheme.typography.bodyMedium
             )
         }
     }

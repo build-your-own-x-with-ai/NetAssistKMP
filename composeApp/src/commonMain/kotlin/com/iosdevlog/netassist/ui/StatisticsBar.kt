@@ -15,7 +15,7 @@ fun StatisticsBar(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        elevation = 4.dp
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -25,11 +25,11 @@ fun StatisticsBar(
             Column {
                 Text(
                     text = "RX: ${statistics.rxBytes} bytes",
-                    style = MaterialTheme.typography.body2
+                    style = MaterialTheme.typography.bodyMedium
                 )
                 Text(
                     text = "TX: ${statistics.txBytes} bytes",
-                    style = MaterialTheme.typography.body2
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
             

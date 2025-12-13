@@ -18,10 +18,10 @@ fun DataLogView(
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        elevation = 4.dp
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("Data Log", style = MaterialTheme.typography.h6)
+            Text("Data Log", style = MaterialTheme.typography.titleLarge)
             
             Spacer(modifier = Modifier.height(8.dp))
             
@@ -55,21 +55,22 @@ fun LogEntryItem(entry: LogEntry) {
         Text(
             text = "[$directionText]",
             color = color,
-            style = MaterialTheme.typography.caption,
+            style = MaterialTheme.typography.labelSmall,
             modifier = Modifier.width(60.dp)
         )
         
         Column {
-            if (entry.address != null) {
+            val addressValue = entry.address
+            if (addressValue != null) {
                 Text(
-                    text = entry.address,
-                    style = MaterialTheme.typography.caption,
+                    text = addressValue,
+                    style = MaterialTheme.typography.labelSmall,
                     color = Color.Gray
                 )
             }
             Text(
                 text = entry.data,
-                style = MaterialTheme.typography.body2
+                style = MaterialTheme.typography.bodyMedium
             )
         }
     }

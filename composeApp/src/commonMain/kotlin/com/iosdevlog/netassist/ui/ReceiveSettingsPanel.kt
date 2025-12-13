@@ -1,7 +1,7 @@
 package com.iosdevlog.netassist.ui
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.*
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,7 +23,7 @@ fun ReceiveSettingsPanel(
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        elevation = 4.dp
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -31,7 +31,7 @@ fun ReceiveSettingsPanel(
         ) {
             Text(
                 text = "Receive Settings",
-                style = MaterialTheme.typography.h6
+                style = MaterialTheme.typography.titleLarge
             )
             
             // Receive mode selector (ASCII/HEX)
@@ -48,10 +48,10 @@ fun ReceiveSettingsPanel(
                     Button(
                         onClick = { onReceiveModeChange(DataMode.ASCII) },
                         colors = ButtonDefaults.buttonColors(
-                            backgroundColor = if (receiveMode == DataMode.ASCII) 
-                                MaterialTheme.colors.primary 
+                            containerColor = if (receiveMode == DataMode.ASCII) 
+                                MaterialTheme.colorScheme.primary 
                             else 
-                                MaterialTheme.colors.surface
+                                MaterialTheme.colorScheme.surface
                         )
                     ) {
                         Text("ASCII")
@@ -60,10 +60,10 @@ fun ReceiveSettingsPanel(
                     Button(
                         onClick = { onReceiveModeChange(DataMode.HEX) },
                         colors = ButtonDefaults.buttonColors(
-                            backgroundColor = if (receiveMode == DataMode.HEX) 
-                                MaterialTheme.colors.primary 
+                            containerColor = if (receiveMode == DataMode.HEX) 
+                                MaterialTheme.colorScheme.primary 
                             else 
-                                MaterialTheme.colors.surface
+                                MaterialTheme.colorScheme.surface
                         )
                     ) {
                         Text("HEX")
@@ -71,7 +71,7 @@ fun ReceiveSettingsPanel(
                 }
             }
             
-            Divider()
+            HorizontalDivider()
             
             // Show log in mode format checkbox
             Row(
