@@ -1,0 +1,76 @@
+package com.iosdevlog.netassist.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import com.iosdevlog.netassist.model.Direction
+import com.iosdevlog.netassist.model.LogEntry
+
+@Composable
+fun DataLogView(
+    logEntries: List<LogEntry>,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        elevation = 4.dp
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text("Data Log", style = MaterialTheme.typography.h6)
+            
+            Spacer(modifier = Modifier.height(8.dp))
+            
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                items(logEntries) { entry ->
+                    LogEntryItem(entry)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun LogEntryItem(entry: LogEntry) {
+    val color = when (entry.direction) {
+        Direction.SEND -> Color(0xFF4CAF50)
+        Direction.RECEIVE -> Color(0xFF2196F3)
+        Direction.SYSTEM -> Color(0xFFFF9800)
+    }
+    
+    val directionText = when (entry.direction) {
+        Direction.SEND -> "SEND"
+        Direction.RECEIVE -> "RECV"
+        Direction.SYSTEM -> "SYS"
+    }
+    
+    Row(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = "[$directionText]",
+            color = color,
+            style = MaterialTheme.typography.caption,
+            modifier = Modifier.width(60.dp)
+        )
+        
+        Column {
+            if (entry.address != null) {
+                Text(
+                    text = entry.address,
+                    style = MaterialTheme.typography.caption,
+                    color = Color.Gray
+                )
+            }
+            Text(
+                text = entry.data,
+                style = MaterialTheme.typography.body2
+            )
+        }
+    }
+}

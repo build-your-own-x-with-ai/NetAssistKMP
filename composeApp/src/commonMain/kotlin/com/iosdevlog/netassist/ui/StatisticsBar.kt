@@ -1,0 +1,41 @@
+package com.iosdevlog.netassist.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.iosdevlog.netassist.model.NetworkStatistics
+
+@Composable
+fun StatisticsBar(
+    statistics: NetworkStatistics,
+    onReset: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        elevation = 4.dp
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column {
+                Text(
+                    text = "RX: ${statistics.rxBytes} bytes",
+                    style = MaterialTheme.typography.body2
+                )
+                Text(
+                    text = "TX: ${statistics.txBytes} bytes",
+                    style = MaterialTheme.typography.body2
+                )
+            }
+            
+            Button(onClick = onReset) {
+                Text("Reset")
+            }
+        }
+    }
+}
