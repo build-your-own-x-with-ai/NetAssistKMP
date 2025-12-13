@@ -405,7 +405,7 @@
     - Initialize ViewModel
     - _Requirements: 10.3_
 
-  - [-] 13.4 Commit changes to Git
+  - [x] 13.4 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add platform-specific UI entry points for Android, iOS, and JVM"`
 
@@ -414,7 +414,7 @@
     - **Property 30: Core features work on all platforms**
     - **Validates: Requirements 10.1, 10.2, 10.3**
 
-  - [ ] 14.2 Write integration test for UDP end-to-end communication
+  - [x] 14.2 Write integration test for UDP end-to-end communication
     - Start UDP server
     - Send data from client
     - Verify data received
@@ -422,7 +422,7 @@
     - Verify statistics updated
     - _Requirements: 3.1, 4.2, 5.1, 6.1-6.3, 9.1, 9.2_
 
-  - [ ] 14.3 Write integration test for TCP Server end-to-end communication
+  - [x] 14.3 Write integration test for TCP Server end-to-end communication
     - Start TCP server
     - Connect client
     - Send data bidirectionally
@@ -431,7 +431,7 @@
     - Verify statistics updated
     - _Requirements: 3.2, 4.2, 5.2, 6.1-6.3, 9.1, 9.2_
 
-  - [ ] 14.4 Write integration test for TCP Client end-to-end communication
+  - [x] 14.4 Write integration test for TCP Client end-to-end communication
     - Start external TCP server
     - Connect client
     - Send data
@@ -440,7 +440,7 @@
     - Verify statistics updated
     - _Requirements: 3.3, 4.2, 5.3, 6.1-6.3, 9.1, 9.2_
 
-  - [ ] 14.5 Commit changes to Git
+  - [-] 14.5 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "test: add cross-platform integration tests"`
 
