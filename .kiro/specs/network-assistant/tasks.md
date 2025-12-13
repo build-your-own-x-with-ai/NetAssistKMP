@@ -563,7 +563,7 @@
     - Run `git add .`
     - Run `git commit -m "test: add comprehensive property-based tests"`
 
-- [ ] 18. Create ReceiveSettingsPanel UI component
+- [x] 18. Create ReceiveSettingsPanel UI component
   - [x] 18.1 Create ReceiveSettingsPanel composable
     - Display ASCII/HEX mode selector
     - Display "show log in mode format" checkbox
@@ -577,7 +577,7 @@
     - Connect to ViewModel
     - _Requirements: 5.4, 5.5, 7.1, 7.2, 7.3, 7.4, 7.5_
 
-  - [-] 18.3 Commit changes to Git
+  - [x] 18.3 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add ReceiveSettingsPanel UI component"`
 

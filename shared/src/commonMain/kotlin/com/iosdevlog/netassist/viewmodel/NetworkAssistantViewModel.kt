@@ -9,6 +9,7 @@ import com.iosdevlog.netassist.model.Direction
 import com.iosdevlog.netassist.model.NetworkAssistantUiState
 import com.iosdevlog.netassist.model.NetworkConfig
 import com.iosdevlog.netassist.model.ProtocolType
+import com.iosdevlog.netassist.model.ReceiveSettings
 import com.iosdevlog.netassist.service.NetworkService
 import com.iosdevlog.netassist.service.TcpClientService
 import com.iosdevlog.netassist.service.TcpServerService
