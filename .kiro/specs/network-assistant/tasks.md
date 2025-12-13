@@ -61,69 +61,69 @@
     - **Property 13: HEX encoding round trip**
     - **Validates: Requirements 4.5, 5.5, 7.2, 8.2**
 
-  - [-] 3.5 Commit changes to Git
+  - [x] 3.5 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add ASCII and HEX encoding/decoding with property tests"`
 
 - [ ] 4. Create platform-specific socket interfaces (expect/actual)
-  - [ ] 4.1 Define UdpSocket expect class in commonMain
+  - [x] 4.1 Define UdpSocket expect class in commonMain
     - Define bind, send, receive, close functions
     - _Requirements: 3.1_
 
-  - [ ] 4.2 Define TcpServerSocket expect class in commonMain
+  - [x] 4.2 Define TcpServerSocket expect class in commonMain
     - Define bind, accept, close functions
     - _Requirements: 3.2_
 
-  - [ ] 4.3 Define TcpClientSocket expect class in commonMain
+  - [x] 4.3 Define TcpClientSocket expect class in commonMain
     - Define connect, send, receive, close functions
     - _Requirements: 3.3_
 
-  - [ ] 4.4 Implement UdpSocket actual for JVM
+  - [x] 4.4 Implement UdpSocket actual for JVM
     - Use java.net.DatagramSocket
     - Implement coroutine-based receive flow
     - _Requirements: 3.1, 10.3_
 
-  - [ ] 4.5 Implement TcpServerSocket actual for JVM
+  - [x] 4.5 Implement TcpServerSocket actual for JVM
     - Use java.net.ServerSocket
     - Implement coroutine-based accept
     - _Requirements: 3.2, 10.3_
 
-  - [ ] 4.6 Implement TcpClientSocket actual for JVM
+  - [x] 4.6 Implement TcpClientSocket actual for JVM
     - Use java.net.Socket
     - Implement coroutine-based send and receive
     - _Requirements: 3.3, 10.3_
 
-  - [ ] 4.7 Implement UdpSocket actual for Android
+  - [x] 4.7 Implement UdpSocket actual for Android
     - Use java.net.DatagramSocket
     - Handle Android-specific threading
     - _Requirements: 3.1, 10.1_
 
-  - [ ] 4.8 Implement TcpServerSocket actual for Android
+  - [x] 4.8 Implement TcpServerSocket actual for Android
     - Use java.net.ServerSocket
     - Handle Android-specific threading
     - _Requirements: 3.2, 10.1_
 
-  - [ ] 4.9 Implement TcpClientSocket actual for Android
+  - [x] 4.9 Implement TcpClientSocket actual for Android
     - Use java.net.Socket
     - Handle Android-specific threading
     - _Requirements: 3.3, 10.1_
 
-  - [ ] 4.10 Implement UdpSocket actual for iOS
+  - [x] 4.10 Implement UdpSocket actual for iOS
     - Use NSStream or CFSocket APIs
     - Handle iOS-specific threading
     - _Requirements: 3.1, 10.2_
 
-  - [ ] 4.11 Implement TcpServerSocket actual for iOS
+  - [x] 4.11 Implement TcpServerSocket actual for iOS
     - Use NSStream or CFSocket APIs
     - Handle iOS-specific threading
     - _Requirements: 3.2, 10.2_
 
-  - [ ] 4.12 Implement TcpClientSocket actual for iOS
+  - [x] 4.12 Implement TcpClientSocket actual for iOS
     - Use NSStream or CFSocket APIs
     - Handle iOS-specific threading
     - _Requirements: 3.3, 10.2_
 
-  - [ ] 4.13 Commit changes to Git
+  - [-] 4.13 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: add platform-specific socket implementations (expect/actual)"`
 
