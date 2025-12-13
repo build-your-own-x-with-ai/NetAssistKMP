@@ -287,7 +287,7 @@
     - Run `git add .`
     - Run `git commit -m "feat: add NetworkAssistantViewModel with complete business logic"`
 
-- [ ] 10. Checkpoint - Ensure ViewModel logic is working
+- [x] 10. Checkpoint - Ensure ViewModel logic is working
   - Ensure all tests pass, ask the user if questions arise.
   - Run `git add .`
   - Run `git commit -m "checkpoint: ViewModel complete and tested"`
@@ -361,7 +361,7 @@
     - Run `git add .`
     - Run `git commit -m "feat: add send/receive settings features"`
 
-- [ ] 13. Implement platform-specific UI entry points
+- [x] 13. Implement platform-specific UI entry points
   - [x] 13.1 Update Android MainActivity
     - Set up Compose content with NetworkAssistantScreen
     - Initialize ViewModel
