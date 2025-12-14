@@ -303,15 +303,27 @@ python3 create-simple-icon.py
    ./gradlew build
    ```
 
-2. **Stop 按钮无响应**
+2. **Android 网络权限错误** ⚠️
+   ```
+   Error: socket failed: EPERM (Operation not permitted)
+   ```
+   - **原因**: 缺少网络权限
+   - **解决**: 已在 AndroidManifest.xml 中添加必要权限
+   - **详见**: [ANDROID_PERMISSIONS.md](ANDROID_PERMISSIONS.md)
+   - **重新安装**:
+     ```bash
+     ./gradlew :composeApp:installDebug
+     ```
+
+3. **Stop 按钮无响应**
    - 已修复：添加了超时机制和改进的关闭逻辑
    - 最多 1 秒内关闭连接
 
-3. **iOS 调试器警告**
+4. **iOS 调试器警告**
    - 这是正常的，不影响应用运行
    - 详见 [DEBUGGING.md](DEBUGGING.md)
 
-4. **端口被占用**
+5. **端口被占用**
    - 更换端口号
    - 或停止占用端口的程序
 
