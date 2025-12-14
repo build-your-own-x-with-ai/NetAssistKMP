@@ -59,11 +59,27 @@ class NetworkAssistantViewModel {
             )
         }
         
+        logManager.addLogEntry(
+            Direction.SYSTEM,
+            "Switched to ${protocol.name.replace("_", " ")} mode"
+        )
+        
         _uiState.update { it.copy(protocolType = protocol, config = newConfig) }
+        updateUiState()
     }
     
     fun updateConfig(config: NetworkConfig) {
+        logManager.addLogEntry(
+            Direction.SYSTEM,
+            "Configuration updated: ${config.protocolType.name} - " +
+            if (config.protocolType == ProtocolType.TCP_CLIENT) {
+                "${config.remoteAddress}:${config.remotePort}"
+            } else {
+                "${config.localAddress}:${config.localPort}"
+            }
+        )
         _uiState.update { it.copy(config = config) }
+        updateUiState()
     }
     
     fun startConnection() {
@@ -78,14 +94,20 @@ class NetworkAssistantViewModel {
                     ProtocolType.TCP_CLIENT -> TcpClientService()
                 }
                 
-                // Start the service
-                currentService?.start(config)
-                
-                // Log connection attempt
+                // Log connection attempt with details
+                val connectionDetails = when (config.protocolType) {
+                    ProtocolType.UDP -> "UDP on ${config.localAddress}:${config.localPort}"
+                    ProtocolType.TCP_SERVER -> "TCP Server on ${config.localAddress}:${config.localPort}"
+                    ProtocolType.TCP_CLIENT -> "TCP Client to ${config.remoteAddress}:${config.remotePort}"
+                }
                 logManager.addLogEntry(
                     Direction.SYSTEM,
-                    "Starting ${config.protocolType} connection..."
+                    "Starting $connectionDetails..."
                 )
+                updateUiState()
+                
+                // Start the service
+                currentService?.start(config)
                 
                 // Subscribe to received data
                 receiveJob = viewModelScope.launch {
@@ -210,6 +232,26 @@ class NetworkAssistantViewModel {
                     DataMode.HEX -> encodeHex(dataToSend)
                 }
                 
+                // Log sending attempt
+                val sendTarget = when (_uiState.value.protocolType) {
+                    ProtocolType.UDP -> {
+                        if (_uiState.value.udpRemoteAddress.isNotEmpty()) {
+                            "to ${_uiState.value.udpRemoteAddress}:${_uiState.value.udpRemotePort}"
+                        } else {
+                            "via UDP"
+                        }
+                    }
+                    ProtocolType.TCP_SERVER -> {
+                        _uiState.value.selectedClient?.let { "to client $it" } ?: "to all clients"
+                    }
+                    ProtocolType.TCP_CLIENT -> "via TCP"
+                }
+                logManager.addLogEntry(
+                    Direction.SYSTEM,
+                    "Sending ${encodedData.size} bytes $sendTarget..."
+                )
+                updateUiState()
+                
                 // Send data based on protocol type
                 when (_uiState.value.protocolType) {
                     ProtocolType.UDP -> {
@@ -220,8 +262,13 @@ class NetworkAssistantViewModel {
                                 _uiState.value.udpRemoteAddress,
                                 _uiState.value.udpRemotePort
                             )
+                            logManager.addLogEntry(
+                                Direction.SYSTEM,
+                                "Sent to ${_uiState.value.udpRemoteAddress}:${_uiState.value.udpRemotePort}"
+                            )
                         } else {
                             currentService?.send(encodedData)
+                            logManager.addLogEntry(Direction.SYSTEM, "Sent via UDP")
                         }
                     }
                     ProtocolType.TCP_SERVER -> {
@@ -229,13 +276,16 @@ class NetworkAssistantViewModel {
                         val selectedClient = _uiState.value.selectedClient
                         if (selectedClient != null) {
                             currentService?.sendTo(encodedData, selectedClient, 0)
+                            logManager.addLogEntry(Direction.SYSTEM, "Sent to client $selectedClient")
                         } else {
                             currentService?.send(encodedData)
+                            logManager.addLogEntry(Direction.SYSTEM, "Sent to all clients")
                         }
                     }
                     ProtocolType.TCP_CLIENT -> {
                         // For TCP Client, just send
                         currentService?.send(encodedData)
+                        logManager.addLogEntry(Direction.SYSTEM, "Sent via TCP")
                     }
                 }
                 
@@ -261,11 +311,15 @@ class NetworkAssistantViewModel {
     }
     
     fun updateSendMode(mode: DataMode) {
+        logManager.addLogEntry(Direction.SYSTEM, "Send mode changed to ${mode.name}")
         _uiState.update { it.copy(sendMode = mode) }
+        updateUiState()
     }
     
     fun updateReceiveMode(mode: DataMode) {
+        logManager.addLogEntry(Direction.SYSTEM, "Receive mode changed to ${mode.name}")
         _uiState.update { it.copy(receiveMode = mode) }
+        updateUiState()
     }
     
     fun updateUdpRemoteAddress(address: String) {
@@ -277,16 +331,21 @@ class NetworkAssistantViewModel {
     }
     
     fun selectClient(client: String?) {
+        val clientName = client ?: "All Clients"
+        logManager.addLogEntry(Direction.SYSTEM, "Selected target: $clientName")
         _uiState.update { it.copy(selectedClient = client) }
+        updateUiState()
     }
     
     fun clearLog() {
         logManager.clearLog()
+        logManager.addLogEntry(Direction.SYSTEM, "Log cleared")
         updateUiState()
     }
     
     fun resetStatistics() {
         statisticsManager.reset()
+        logManager.addLogEntry(Direction.SYSTEM, "Statistics reset")
         updateUiState()
     }
     

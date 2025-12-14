@@ -8,6 +8,7 @@ import androidx.compose.ui.unit.dp
 import com.iosdevlog.netassist.model.DataMode
 import com.iosdevlog.netassist.model.ProtocolType
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SendPanel(
     sendText: String,
