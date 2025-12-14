@@ -26,9 +26,12 @@ class TcpServerService(
     private val _connectionState = MutableStateFlow<ConnectionState>(ConnectionState.Disconnected)
     override val connectionState: Flow<ConnectionState> = _connectionState.asStateFlow()
     
+    private val _connectedClients = MutableStateFlow<List<String>>(emptyList())
+    val connectedClientsList: Flow<List<String>> = _connectedClients.asStateFlow()
+    
     private var acceptJob: Job? = null
     private val serviceScope = CoroutineScope(Dispatchers.Default)
-    private val connectedClients = mutableListOf<TcpClientSocket>()
+    private val connectedClients = mutableMapOf<String, TcpClientSocket>()
     private val clientJobs = mutableListOf<Job>()
     
     override suspend fun start(config: NetworkConfig) {
@@ -44,16 +47,21 @@ class TcpServerService(
                 try {
                     while (true) {
                         val clientSocket = serverSocket.accept()
-                        connectedClients.add(clientSocket)
+                        val remoteAddr = clientSocket.getRemoteAddress()
+                        val clientId = "${remoteAddr?.address}:${remoteAddr?.port}"
+                        
+                        connectedClients[clientId] = clientSocket
+                        updateClientsList()
                         
                         // Start receiving from this client
                         val clientJob = launch {
                             clientSocket.receive()
                                 .catch { e ->
                                     // Client disconnected or error
+                                    connectedClients.remove(clientId)
+                                    updateClientsList()
                                 }
                                 .collect { data ->
-                                    val remoteAddr = clientSocket.getRemoteAddress()
                                     _receivedData.emit(
                                         ReceivedData(
                                             data = data,
@@ -86,8 +94,9 @@ class TcpServerService(
         clientJobs.forEach { it.cancel() }
         clientJobs.clear()
         
-        connectedClients.forEach { it.close() }
+        connectedClients.values.forEach { it.close() }
         connectedClients.clear()
+        updateClientsList()
         
         serverSocket.close()
         _connectionState.value = ConnectionState.Disconnected
@@ -100,7 +109,7 @@ class TcpServerService(
         
         try {
             // Send to all connected clients
-            connectedClients.forEach { client ->
+            connectedClients.values.forEach { client ->
                 try {
                     client.send(data)
                 } catch (e: Exception) {
@@ -113,5 +122,28 @@ class TcpServerService(
             )
             throw e
         }
+    }
+    
+    override suspend fun sendTo(data: ByteArray, targetAddress: String, targetPort: Int) {
+        // For TCP Server, targetAddress is the client ID (address:port)
+        val client = connectedClients[targetAddress]
+            ?: throw IllegalStateException("Client $targetAddress not found")
+        
+        try {
+            client.send(data)
+        } catch (e: Exception) {
+            _connectionState.value = ConnectionState.Error(
+                e.message ?: "Failed to send data to client"
+            )
+            throw e
+        }
+    }
+    
+    private fun updateClientsList() {
+        _connectedClients.value = connectedClients.keys.toList()
+    }
+    
+    fun getConnectedClients(): List<String> {
+        return connectedClients.keys.toList()
     }
 }

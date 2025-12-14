@@ -25,6 +25,17 @@ interface NetworkService {
     suspend fun send(data: ByteArray)
     
     /**
+     * Sends data to a specific address (for UDP) or client (for TCP Server).
+     * @param data The data to send
+     * @param targetAddress The target address (for UDP) or client identifier (for TCP Server)
+     * @param targetPort The target port (for UDP only)
+     */
+    suspend fun sendTo(data: ByteArray, targetAddress: String, targetPort: Int = 0) {
+        // Default implementation just calls send
+        send(data)
+    }
+    
+    /**
      * Flow of received data from the network.
      */
     val receivedData: Flow<ReceivedData>

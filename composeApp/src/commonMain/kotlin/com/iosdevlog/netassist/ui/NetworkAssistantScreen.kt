@@ -1,6 +1,8 @@
 package com.iosdevlog.netassist.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -13,10 +15,12 @@ fun NetworkAssistantScreen(
     viewModel: NetworkAssistantViewModel = remember { NetworkAssistantViewModel() }
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val scrollState = rememberScrollState()
     
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(scrollState)
             .padding(16.dp)
     ) {
         Text(
@@ -51,7 +55,15 @@ fun NetworkAssistantScreen(
             onSendTextChange = { viewModel.updateSendText(it) },
             onSendModeChange = { viewModel.updateSendMode(it) },
             onSend = { viewModel.sendData(uiState.sendText) },
-            isConnected = uiState.connectionState !is com.iosdevlog.netassist.model.ConnectionState.Disconnected
+            isConnected = uiState.connectionState !is com.iosdevlog.netassist.model.ConnectionState.Disconnected,
+            protocolType = uiState.protocolType,
+            udpRemoteAddress = uiState.udpRemoteAddress,
+            udpRemotePort = uiState.udpRemotePort,
+            onUdpRemoteAddressChange = { viewModel.updateUdpRemoteAddress(it) },
+            onUdpRemotePortChange = { viewModel.updateUdpRemotePort(it) },
+            connectedClients = uiState.connectedClients,
+            selectedClient = uiState.selectedClient,
+            onClientSelected = { viewModel.selectClient(it) }
         )
         
         Spacer(modifier = Modifier.height(16.dp))

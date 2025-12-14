@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.iosdevlog.netassist.model.DataMode
+import com.iosdevlog.netassist.model.ProtocolType
 
 @Composable
 fun SendPanel(
@@ -14,7 +15,17 @@ fun SendPanel(
     onSendTextChange: (String) -> Unit,
     onSendModeChange: (DataMode) -> Unit,
     onSend: () -> Unit,
-    isConnected: Boolean
+    isConnected: Boolean,
+    protocolType: ProtocolType = ProtocolType.UDP,
+    // UDP specific
+    udpRemoteAddress: String = "",
+    udpRemotePort: Int = 8080,
+    onUdpRemoteAddressChange: (String) -> Unit = {},
+    onUdpRemotePortChange: (Int) -> Unit = {},
+    // TCP Server specific
+    connectedClients: List<String> = emptyList(),
+    selectedClient: String? = null,
+    onClientSelected: (String?) -> Unit = {}
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -45,6 +56,80 @@ fun SendPanel(
             }
             
             Spacer(modifier = Modifier.height(8.dp))
+            
+            // UDP Remote Address fields
+            if (protocolType == ProtocolType.UDP) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedTextField(
+                        value = udpRemoteAddress,
+                        onValueChange = onUdpRemoteAddressChange,
+                        label = { Text("Remote Address") },
+                        modifier = Modifier.weight(2f),
+                        singleLine = true
+                    )
+                    
+                    OutlinedTextField(
+                        value = udpRemotePort.toString(),
+                        onValueChange = { 
+                            it.toIntOrNull()?.let { port -> onUdpRemotePortChange(port) }
+                        },
+                        label = { Text("Port") },
+                        modifier = Modifier.weight(1f),
+                        singleLine = true
+                    )
+                }
+                
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+            
+            // TCP Server Client Selection
+            if (protocolType == ProtocolType.TCP_SERVER && connectedClients.isNotEmpty()) {
+                var expanded by remember { mutableStateOf(false) }
+                
+                ExposedDropdownMenuBox(
+                    expanded = expanded,
+                    onExpandedChange = { expanded = !expanded }
+                ) {
+                    OutlinedTextField(
+                        value = selectedClient ?: "All Clients",
+                        onValueChange = {},
+                        readOnly = true,
+                        label = { Text("Send to") },
+                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .menuAnchor()
+                    )
+                    
+                    ExposedDropdownMenu(
+                        expanded = expanded,
+                        onDismissRequest = { expanded = false }
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text("All Clients") },
+                            onClick = {
+                                onClientSelected(null)
+                                expanded = false
+                            }
+                        )
+                        
+                        connectedClients.forEach { client ->
+                            DropdownMenuItem(
+                                text = { Text(client) },
+                                onClick = {
+                                    onClientSelected(client)
+                                    expanded = false
+                                }
+                            )
+                        }
+                    }
+                }
+                
+                Spacer(modifier = Modifier.height(8.dp))
+            }
             
             OutlinedTextField(
                 value = sendText,

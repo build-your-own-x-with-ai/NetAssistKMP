@@ -138,6 +138,15 @@ class NetworkAssistantViewModel {
                     }
                 }
                 
+                // Subscribe to TCP Server client list
+                if (currentService is TcpServerService) {
+                    viewModelScope.launch {
+                        (currentService as TcpServerService).connectedClientsList.collect { clients ->
+                            _uiState.update { it.copy(connectedClients = clients) }
+                        }
+                    }
+                }
+                
                 updateUiState()
             } catch (e: Exception) {
                 logManager.addLogEntry(
@@ -201,7 +210,34 @@ class NetworkAssistantViewModel {
                     DataMode.HEX -> encodeHex(dataToSend)
                 }
                 
-                currentService?.send(encodedData)
+                // Send data based on protocol type
+                when (_uiState.value.protocolType) {
+                    ProtocolType.UDP -> {
+                        // For UDP, use specified remote address if available
+                        if (_uiState.value.udpRemoteAddress.isNotEmpty()) {
+                            currentService?.sendTo(
+                                encodedData,
+                                _uiState.value.udpRemoteAddress,
+                                _uiState.value.udpRemotePort
+                            )
+                        } else {
+                            currentService?.send(encodedData)
+                        }
+                    }
+                    ProtocolType.TCP_SERVER -> {
+                        // For TCP Server, send to selected client or all clients
+                        val selectedClient = _uiState.value.selectedClient
+                        if (selectedClient != null) {
+                            currentService?.sendTo(encodedData, selectedClient, 0)
+                        } else {
+                            currentService?.send(encodedData)
+                        }
+                    }
+                    ProtocolType.TCP_CLIENT -> {
+                        // For TCP Client, just send
+                        currentService?.send(encodedData)
+                    }
+                }
                 
                 // Log sent data
                 logManager.addLogEntry(Direction.SEND, dataToSend)
@@ -230,6 +266,18 @@ class NetworkAssistantViewModel {
     
     fun updateReceiveMode(mode: DataMode) {
         _uiState.update { it.copy(receiveMode = mode) }
+    }
+    
+    fun updateUdpRemoteAddress(address: String) {
+        _uiState.update { it.copy(udpRemoteAddress = address) }
+    }
+    
+    fun updateUdpRemotePort(port: Int) {
+        _uiState.update { it.copy(udpRemotePort = port) }
+    }
+    
+    fun selectClient(client: String?) {
+        _uiState.update { it.copy(selectedClient = client) }
     }
     
     fun clearLog() {

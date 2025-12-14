@@ -10,5 +10,11 @@ data class NetworkAssistantUiState(
     val receiveMode: DataMode = DataMode.ASCII,
     val statistics: NetworkStatistics = NetworkStatistics(),
     val receiveSettings: ReceiveSettings = ReceiveSettings(),
-    val sendSettings: SendSettings = SendSettings()
+    val sendSettings: SendSettings = SendSettings(),
+    // UDP remote address for sending
+    val udpRemoteAddress: String = "",
+    val udpRemotePort: Int = 8080,
+    // TCP Server connected clients
+    val connectedClients: List<String> = emptyList(),
+    val selectedClient: String? = null // null means send to all clients
 )

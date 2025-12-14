@@ -88,4 +88,17 @@ class UdpService(
             throw e
         }
     }
+    
+    override suspend fun sendTo(data: ByteArray, targetAddress: String, targetPort: Int) {
+        if (currentConfig == null) throw IllegalStateException("Service not started")
+        
+        try {
+            socket.send(data, targetAddress, targetPort)
+        } catch (e: Exception) {
+            _connectionState.value = ConnectionState.Error(
+                e.message ?: "Failed to send data"
+            )
+            throw e
+        }
+    }
 }
