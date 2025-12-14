@@ -412,38 +412,38 @@
     - Run `git add .`
     - Run `git commit -m "test: add cross-platform integration tests"`
 
-- [ ] 15. Complete iOS platform implementations
-  - [ ] 15.1 Implement iOS UdpSocket
+- [-] 15. Complete iOS platform implementations
+  - [x] 15.1 Implement iOS UdpSocket
     - Use NSStream or CFSocket APIs for UDP operations
     - Implement bind, send, receive, and close functions
     - Handle iOS-specific threading with dispatch queues
     - _Requirements: 3.1, 10.2_
 
-  - [ ] 15.2 Implement iOS TcpServerSocket
+  - [x] 15.2 Implement iOS TcpServerSocket
     - Use NSStream or CFSocket APIs for TCP server operations
     - Implement bind, accept, and close functions
     - Handle iOS-specific threading with dispatch queues
     - _Requirements: 3.2, 10.2_
 
-  - [ ] 15.3 Implement iOS TcpClientSocket
+  - [x] 15.3 Implement iOS TcpClientSocket
     - Use NSStream or CFSocket APIs for TCP client operations
     - Implement connect, send, receive, and close functions
     - Handle iOS-specific threading with dispatch queues
     - _Requirements: 3.3, 10.2_
 
-  - [ ] 15.4 Implement iOS FileLogger
+  - [x] 15.4 Implement iOS FileLogger
     - Use iOS file system APIs for writing log files
     - Implement write and close functions
     - Handle iOS-specific file paths and permissions
     - _Requirements: 7.5, 10.2_
 
-  - [ ] 15.5 Implement iOS FileReader
+  - [x] 15.5 Implement iOS FileReader
     - Use iOS file system APIs for reading files
     - Implement readFile function
     - Handle iOS-specific file paths and permissions
     - _Requirements: 8.3, 10.2_
 
-  - [ ] 15.6 Commit changes to Git
+  - [-] 15.6 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: complete iOS platform implementations"`
 

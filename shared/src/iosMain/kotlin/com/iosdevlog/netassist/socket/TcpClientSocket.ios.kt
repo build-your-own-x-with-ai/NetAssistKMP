@@ -1,30 +1,113 @@
 package com.iosdevlog.netassist.socket
 
+import kotlinx.cinterop.*
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.withContext
+import platform.posix.*
 
 actual class TcpClientSocket {
-    actual suspend fun connect(address: String, port: Int) {
-        // TODO: Implement iOS TCP client socket connect using NSStream or CFSocket
-        throw NotImplementedError("iOS TCP client socket implementation pending")
+    private var socketFd: Int = -1
+    private var isConnected = false
+    private var remoteAddress: SocketAddress? = null
+    
+    actual suspend fun connect(address: String, port: Int) = withContext(Dispatchers.Default) {
+        // Create TCP socket
+        socketFd = socket(AF_INET, SOCK_STREAM, 0)
+        if (socketFd < 0) {
+            throw IllegalStateException("Failed to create TCP client socket")
+        }
+        
+        // Connect to server
+        memScoped {
+            val serverAddr = alloc<sockaddr_in>()
+            serverAddr.sin_family = AF_INET.convert()
+            serverAddr.sin_port = htons(port.toUShort()).convert()
+            inet_pton(AF_INET, address, serverAddr.sin_addr.ptr)
+            
+            val connectResult = connect(
+                socketFd,
+                serverAddr.ptr.reinterpret(),
+                sizeOf<sockaddr_in>().convert()
+            )
+            
+            if (connectResult < 0) {
+                close(socketFd)
+                throw IllegalStateException("Failed to connect to $address:$port")
+            }
+        }
+        
+        isConnected = true
+        remoteAddress = SocketAddress(address, port)
     }
     
-    actual suspend fun send(data: ByteArray) {
-        // TODO: Implement iOS TCP client socket send using NSStream or CFSocket
-        throw NotImplementedError("iOS TCP client socket implementation pending")
+    actual suspend fun send(data: ByteArray) = withContext(Dispatchers.Default) {
+        if (!isConnected) {
+            throw IllegalStateException("Socket not connected")
+        }
+        
+        data.usePinned { pinned ->
+            val sent = send(socketFd, pinned.addressOf(0), data.size.convert(), 0)
+            if (sent < 0) {
+                throw IllegalStateException("Failed to send TCP data")
+            }
+        }
     }
     
     actual fun receive(): Flow<ByteArray> = flow {
-        // TODO: Implement iOS TCP client socket receive using NSStream or CFSocket
-        throw NotImplementedError("iOS TCP client socket implementation pending")
+        if (!isConnected) {
+            throw IllegalStateException("Socket not connected")
+        }
+        
+        // Set socket to non-blocking mode
+        val flags = fcntl(socketFd, F_GETFL, 0)
+        fcntl(socketFd, F_SETFL, flags or O_NONBLOCK)
+        
+        while (isConnected && socketFd >= 0) {
+            withContext(Dispatchers.Default) {
+                val buffer = ByteArray(8192)
+                buffer.usePinned { pinned ->
+                    val received = recv(socketFd, pinned.addressOf(0), buffer.size.convert(), 0)
+                    
+                    if (received > 0) {
+                        val data = buffer.copyOfRange(0, received.toInt())
+                        emit(data)
+                    } else if (received == 0L) {
+                        // Connection closed by peer
+                        isConnected = false
+                    } else {
+                        val error = errno
+                        if (error != EAGAIN && error != EWOULDBLOCK) {
+                            // Real error occurred
+                            isConnected = false
+                        } else {
+                            // No data available, wait a bit
+                            kotlinx.coroutines.delay(10)
+                        }
+                    }
+                }
+            }
+        }
     }
     
     actual fun close() {
-        // TODO: Implement iOS TCP client socket close
+        if (socketFd >= 0) {
+            close(socketFd)
+            socketFd = -1
+        }
+        isConnected = false
+        remoteAddress = null
     }
     
     actual fun getRemoteAddress(): SocketAddress? {
-        // TODO: Implement iOS TCP client socket getRemoteAddress
-        return null
+        return remoteAddress
+    }
+    
+    // Internal method used by TcpServerSocket to set an accepted socket
+    internal fun setSocket(fd: Int, address: String, port: Int) {
+        socketFd = fd
+        isConnected = true
+        remoteAddress = SocketAddress(address, port)
     }
 }
