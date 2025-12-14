@@ -559,7 +559,7 @@
     - **Property 30: Core features work on all platforms**
     - **Validates: Requirements 10.1, 10.2, 10.3**
 
-  - [-] 17.26 Commit changes to Git
+  - [x] 17.26 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "test: add comprehensive property-based tests"`
 
