@@ -14,6 +14,7 @@ import com.iosdevlog.netassist.model.LogEntry
 @Composable
 fun DataLogView(
     logEntries: List<LogEntry>,
+    onClearLog: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -21,7 +22,19 @@ fun DataLogView(
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("Data Log", style = MaterialTheme.typography.titleLarge)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text("Data Log", style = MaterialTheme.typography.titleLarge)
+                
+                Button(
+                    onClick = onClearLog,
+                    enabled = logEntries.isNotEmpty()
+                ) {
+                    Text("Clear")
+                }
+            }
             
             Spacer(modifier = Modifier.height(8.dp))
             

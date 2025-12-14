@@ -103,6 +103,7 @@ fun ProtocolContent(
     // Log view - moved before Send panel
     DataLogView(
         logEntries = uiState.logEntries,
+        onClearLog = { viewModel.clearLog() },
         modifier = Modifier.height(300.dp)
     )
     
