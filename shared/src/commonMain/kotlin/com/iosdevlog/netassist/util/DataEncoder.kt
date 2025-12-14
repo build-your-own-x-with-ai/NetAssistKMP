@@ -56,6 +56,8 @@ fun encodeHex(hexString: String): ByteArray {
  */
 fun decodeHex(data: ByteArray): String {
     return data.joinToString(" ") { byte ->
-        "%02X".format(byte.toInt() and 0xFF)
+        val value = byte.toInt() and 0xFF
+        val hex = value.toString(16).uppercase()
+        if (hex.length == 1) "0$hex" else hex
     }
 }

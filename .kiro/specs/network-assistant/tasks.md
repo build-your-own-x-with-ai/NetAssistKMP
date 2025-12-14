@@ -454,7 +454,7 @@
     - Configure minimum 100 iterations per property test
     - _Requirements: All property-based testing requirements_
 
-  - [-] 16.2 Commit changes to Git
+  - [x] 16.2 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "build: add Kotest property testing framework"`
 

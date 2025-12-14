@@ -1,9 +1,11 @@
 package com.iosdevlog.netassist.util
 
+import kotlinx.cinterop.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import platform.Foundation.*
 
+@OptIn(ExperimentalForeignApi::class)
 actual object FileReader {
     actual suspend fun readFile(filePath: String): String = withContext(Dispatchers.Default) {
         val fileManager = NSFileManager.defaultManager

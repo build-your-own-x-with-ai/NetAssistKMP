@@ -4,7 +4,9 @@ import kotlinx.cinterop.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import platform.posix.*
+import platform.darwin.*
 
+@OptIn(ExperimentalForeignApi::class)
 actual class TcpServerSocket {
     private var serverSocketFd: Int = -1
     private var isBound = false
@@ -33,7 +35,9 @@ actual class TcpServerSocket {
         memScoped {
             val serverAddr = alloc<sockaddr_in>()
             serverAddr.sin_family = AF_INET.convert()
-            serverAddr.sin_port = htons(port.toUShort()).convert()
+            // Convert port to network byte order (big-endian)
+            val portBytes = port.toUShort()
+            serverAddr.sin_port = ((portBytes.toInt() shl 8) or (portBytes.toInt() shr 8)).toUShort()
             
             if (address == "0.0.0.0" || address.isEmpty()) {
                 serverAddr.sin_addr.s_addr = INADDR_ANY.convert()
@@ -41,14 +45,14 @@ actual class TcpServerSocket {
                 inet_pton(AF_INET, address, serverAddr.sin_addr.ptr)
             }
             
-            val bindResult = bind(
+            val bindResult = platform.posix.bind(
                 serverSocketFd,
                 serverAddr.ptr.reinterpret(),
                 sizeOf<sockaddr_in>().convert()
             )
             
             if (bindResult < 0) {
-                close(serverSocketFd)
+                platform.posix.close(serverSocketFd)
                 throw IllegalStateException("Failed to bind TCP server socket to $address:$port")
             }
         }
@@ -56,7 +60,7 @@ actual class TcpServerSocket {
         // Listen for connections (backlog of 50)
         val listenResult = listen(serverSocketFd, 50)
         if (listenResult < 0) {
-            close(serverSocketFd)
+            platform.posix.close(serverSocketFd)
             throw IllegalStateException("Failed to listen on TCP server socket")
         }
         
@@ -73,7 +77,7 @@ actual class TcpServerSocket {
             val addrLen = alloc<socklen_tVar>()
             addrLen.value = sizeOf<sockaddr_in>().convert()
             
-            val clientSocketFd = accept(
+            val clientSocketFd = platform.posix.accept(
                 serverSocketFd,
                 clientAddr.ptr.reinterpret(),
                 addrLen.ptr
@@ -89,12 +93,14 @@ actual class TcpServerSocket {
                 inet_ntop(
                     AF_INET,
                     clientAddr.sin_addr.ptr,
-                    addrPinned.addressOf(0),
+                    addrPinned.addressOf(0)?.reinterpret(),
                     INET_ADDRSTRLEN.convert()
                 )
             }
             val clientIp = addrBuffer.decodeToString().trimEnd('\u0000')
-            val clientPort = ntohs(clientAddr.sin_port).toInt()
+            // Convert port from network byte order to host byte order
+            val networkPort = clientAddr.sin_port.toInt()
+            val clientPort = ((networkPort shl 8) or (networkPort shr 8)) and 0xFFFF
             
             // Create TcpClientSocket and set its socket
             val tcpClientSocket = TcpClientSocket()
@@ -105,7 +111,7 @@ actual class TcpServerSocket {
     
     actual fun close() {
         if (serverSocketFd >= 0) {
-            close(serverSocketFd)
+            platform.posix.close(serverSocketFd)
             serverSocketFd = -1
         }
         isBound = false

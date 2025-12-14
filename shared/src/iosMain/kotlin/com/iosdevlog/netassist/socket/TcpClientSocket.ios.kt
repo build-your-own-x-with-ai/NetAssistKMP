@@ -6,7 +6,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withContext
 import platform.posix.*
+import platform.darwin.*
 
+@OptIn(ExperimentalForeignApi::class)
 actual class TcpClientSocket {
     private var socketFd: Int = -1
     private var isConnected = false
@@ -23,17 +25,19 @@ actual class TcpClientSocket {
         memScoped {
             val serverAddr = alloc<sockaddr_in>()
             serverAddr.sin_family = AF_INET.convert()
-            serverAddr.sin_port = htons(port.toUShort()).convert()
+            // Convert port to network byte order (big-endian)
+            val portBytes = port.toUShort()
+            serverAddr.sin_port = ((portBytes.toInt() shl 8) or (portBytes.toInt() shr 8)).toUShort()
             inet_pton(AF_INET, address, serverAddr.sin_addr.ptr)
             
-            val connectResult = connect(
+            val connectResult = platform.posix.connect(
                 socketFd,
                 serverAddr.ptr.reinterpret(),
                 sizeOf<sockaddr_in>().convert()
             )
             
             if (connectResult < 0) {
-                close(socketFd)
+                platform.posix.close(socketFd)
                 throw IllegalStateException("Failed to connect to $address:$port")
             }
         }
@@ -48,7 +52,7 @@ actual class TcpClientSocket {
         }
         
         data.usePinned { pinned ->
-            val sent = send(socketFd, pinned.addressOf(0), data.size.convert(), 0)
+            val sent = platform.posix.send(socketFd, pinned.addressOf(0), data.size.convert(), 0)
             if (sent < 0) {
                 throw IllegalStateException("Failed to send TCP data")
             }
@@ -64,7 +68,8 @@ actual class TcpClientSocket {
         val flags = fcntl(socketFd, F_GETFL, 0)
         fcntl(socketFd, F_SETFL, flags or O_NONBLOCK)
         
-        while (isConnected && socketFd >= 0) {
+        var shouldContinue = true
+        while (isConnected && socketFd >= 0 && shouldContinue) {
             withContext(Dispatchers.Default) {
                 val buffer = ByteArray(8192)
                 buffer.usePinned { pinned ->
@@ -76,11 +81,13 @@ actual class TcpClientSocket {
                     } else if (received == 0L) {
                         // Connection closed by peer
                         isConnected = false
+                        shouldContinue = false
                     } else {
                         val error = errno
                         if (error != EAGAIN && error != EWOULDBLOCK) {
                             // Real error occurred
                             isConnected = false
+                            shouldContinue = false
                         } else {
                             // No data available, wait a bit
                             kotlinx.coroutines.delay(10)
@@ -93,7 +100,7 @@ actual class TcpClientSocket {
     
     actual fun close() {
         if (socketFd >= 0) {
-            close(socketFd)
+            platform.posix.close(socketFd)
             socketFd = -1
         }
         isConnected = false

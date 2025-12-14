@@ -6,7 +6,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withContext
 import platform.posix.*
+import platform.darwin.*
 
+@OptIn(ExperimentalForeignApi::class)
 actual class UdpSocket {
     private var socketFd: Int = -1
     private var isBound = false
@@ -26,7 +28,9 @@ actual class UdpSocket {
         memScoped {
             val serverAddr = alloc<sockaddr_in>()
             serverAddr.sin_family = AF_INET.convert()
-            serverAddr.sin_port = htons(port.toUShort()).convert()
+            // Convert port to network byte order (big-endian)
+            val portBytes = port.toUShort()
+            serverAddr.sin_port = ((portBytes.toInt() shl 8) or (portBytes.toInt() shr 8)).toUShort()
             
             if (address == "0.0.0.0" || address.isEmpty()) {
                 serverAddr.sin_addr.s_addr = INADDR_ANY.convert()
@@ -34,14 +38,14 @@ actual class UdpSocket {
                 inet_pton(AF_INET, address, serverAddr.sin_addr.ptr)
             }
             
-            val bindResult = bind(
+            val bindResult = platform.posix.bind(
                 socketFd,
                 serverAddr.ptr.reinterpret(),
                 sizeOf<sockaddr_in>().convert()
             )
             
             if (bindResult < 0) {
-                close(socketFd)
+                platform.posix.close(socketFd)
                 throw IllegalStateException("Failed to bind UDP socket to $address:$port")
             }
         }
@@ -57,7 +61,9 @@ actual class UdpSocket {
         memScoped {
             val destAddr = alloc<sockaddr_in>()
             destAddr.sin_family = AF_INET.convert()
-            destAddr.sin_port = htons(port.toUShort()).convert()
+            // Convert port to network byte order (big-endian)
+            val portBytes = port.toUShort()
+            destAddr.sin_port = ((portBytes.toInt() shl 8) or (portBytes.toInt() shr 8)).toUShort()
             inet_pton(AF_INET, address, destAddr.sin_addr.ptr)
             
             data.usePinned { pinned ->
@@ -82,7 +88,8 @@ actual class UdpSocket {
             throw IllegalStateException("Socket not bound")
         }
         
-        while (isBound && socketFd >= 0) {
+        var shouldContinue = true
+        while (isBound && socketFd >= 0 && shouldContinue) {
             withContext(Dispatchers.Default) {
                 memScoped {
                     val buffer = ByteArray(65536)
@@ -109,22 +116,25 @@ actual class UdpSocket {
                                 inet_ntop(
                                     AF_INET,
                                     senderAddr.sin_addr.ptr,
-                                    addrPinned.addressOf(0),
+                                    addrPinned.addressOf(0)?.reinterpret(),
                                     INET_ADDRSTRLEN.convert()
                                 )
                             }
                             val senderIp = addrBuffer.decodeToString().trimEnd('\u0000')
-                            val senderPort = ntohs(senderAddr.sin_port).toInt()
+                            // Convert port from network byte order to host byte order
+                            val networkPort = senderAddr.sin_port.toInt()
+                            val senderPort = ((networkPort shl 8) or (networkPort shr 8)) and 0xFFFF
                             
                             emit(Pair(data, SocketAddress(senderIp, senderPort)))
                         } else if (received < 0) {
                             val error = errno
                             if (error != EAGAIN && error != EWOULDBLOCK) {
                                 // Real error occurred
-                                break
+                                shouldContinue = false
+                            } else {
+                                // EAGAIN/EWOULDBLOCK means no data available, continue
+                                kotlinx.coroutines.delay(10)
                             }
-                            // EAGAIN/EWOULDBLOCK means no data available, continue
-                            kotlinx.coroutines.delay(10)
                         }
                     }
                 }
@@ -134,7 +144,7 @@ actual class UdpSocket {
     
     actual fun close() {
         if (socketFd >= 0) {
-            close(socketFd)
+            platform.posix.close(socketFd)
             socketFd = -1
         }
         isBound = false
