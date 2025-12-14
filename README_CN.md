@@ -69,26 +69,12 @@ NetAssist 是一个专业的网络调试助手，支持 UDP、TCP Server 和 TCP
 
 ### 桌面应用
 
-<!-- 添加截图后取消注释
-![主界面](screenshots/desktop-main.png)
-*主界面 - UDP 模式*
-
-![TCP Server](screenshots/desktop-tcp-server.png)
-*TCP Server 模式 - 多客户端连接*
-
-![TCP Client](screenshots/desktop-tcp-client.png)
-*TCP Client 模式*
--->
+![macOS](screenshots/macOS.png)
 
 ### 移动应用
 
-<!-- 添加截图后取消注释
-![Android](screenshots/android-main.png)
-*Android 应用*
+![iOS](screenshots/iOS.png)
 
-![iOS](screenshots/ios-main.png)
-*iOS 应用*
--->
 
 > 💡 提示：运行应用后截图，将图片放在 `screenshots/` 目录
 
@@ -292,6 +278,12 @@ python3 create-simple-icon.py
 - [FEATURES.md](FEATURES.md) - 功能详细说明
 - [DEBUGGING.md](DEBUGGING.md) - 调试指南
 - [ICON_README.md](ICON_README.md) - 图标自定义指南
+- [TCP_CONNECTION_TROUBLESHOOTING.md](TCP_CONNECTION_TROUBLESHOOTING.md) - TCP 连接故障排除
+- [ANDROID_PERMISSIONS.md](ANDROID_PERMISSIONS.md) - Android 权限说明
+
+## 🧪 测试工具
+
+- `test-tcp-server.py` - 简单的 TCP 测试服务器，用于测试 Android 客户端连接
 
 ## 🐛 故障排除
 
@@ -315,15 +307,29 @@ python3 create-simple-icon.py
      ./gradlew :composeApp:installDebug
      ```
 
-3. **Stop 按钮无响应**
+3. **Android TCP 连接失败** ⚠️
+   ```
+   Error: connect failed: ECONNREFUSED (Connection refused)
+   ```
+   - **原因**: 服务器未运行或无法访问
+   - **快速测试**: 使用测试服务器
+     ```bash
+     python3 test-tcp-server.py
+     ```
+   - **详见**: [TCP_CONNECTION_TROUBLESHOOTING.md](TCP_CONNECTION_TROUBLESHOOTING.md)
+   - **注意**: 
+     - Android 设备和服务器必须在同一 WiFi 网络
+     - 使用实际 IP 地址（如 192.168.1.100），不要使用 127.0.0.1
+
+4. **Stop 按钮无响应**
    - 已修复：添加了超时机制和改进的关闭逻辑
    - 最多 1 秒内关闭连接
 
-4. **iOS 调试器警告**
+5. **iOS 调试器警告**
    - 这是正常的，不影响应用运行
    - 详见 [DEBUGGING.md](DEBUGGING.md)
 
-5. **端口被占用**
+6. **端口被占用**
    - 更换端口号
    - 或停止占用端口的程序
 

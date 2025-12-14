@@ -183,11 +183,12 @@ NetAssist is a cross-platform network debugging tool that supports UDP, TCP Serv
 
 > Note: Please run the app, take screenshots, and place them in the `screenshots/` directory
 
-<!-- 
-![Desktop App](screenshots/desktop-main.png)
-![Android App](screenshots/android-main.png)
-![iOS App](screenshots/ios-main.png)
--->
+![macOS](screenshots/macOS.png)
+
+### Mobile App
+
+![iOS](screenshots/iOS.png)
+
 
 ### 🚀 Quick Start
 
