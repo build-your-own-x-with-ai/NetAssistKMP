@@ -443,18 +443,18 @@
     - Handle iOS-specific file paths and permissions
     - _Requirements: 8.3, 10.2_
 
-  - [-] 15.6 Commit changes to Git
+  - [x] 15.6 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "feat: complete iOS platform implementations"`
 
 - [ ] 16. Add Kotest property testing framework
-  - [ ] 16.1 Add Kotest dependencies to shared/build.gradle.kts
+  - [x] 16.1 Add Kotest dependencies to shared/build.gradle.kts
     - Add io.kotest:kotest-property to commonTest dependencies
     - Add io.kotest:kotest-framework-engine to commonTest dependencies
     - Configure minimum 100 iterations per property test
     - _Requirements: All property-based testing requirements_
 
-  - [ ] 16.2 Commit changes to Git
+  - [-] 16.2 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "build: add Kotest property testing framework"`
 
