@@ -91,8 +91,31 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "com.iosdevlog.netassist"
+            packageName = "NetAssist"
             packageVersion = "1.0.0"
+            description = "Network Assistant - UDP/TCP Client/Server Tool"
+            vendor = "iOSDevLog"
+            
+            // 图标文件（可选）
+            val icnsFile = project.file("src/jvmMain/resources/icon.icns")
+            val icoFile = project.file("src/jvmMain/resources/icon.ico")
+            val pngFile = project.file("src/jvmMain/resources/icon.png")
+            
+            macOS {
+                if (icnsFile.exists()) {
+                    iconFile.set(icnsFile)
+                }
+            }
+            windows {
+                if (icoFile.exists()) {
+                    iconFile.set(icoFile)
+                }
+            }
+            linux {
+                if (pngFile.exists()) {
+                    iconFile.set(pngFile)
+                }
+            }
         }
     }
 }

@@ -1,11 +1,14 @@
 package com.iosdevlog.netassist.ui
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import com.iosdevlog.netassist.model.ProtocolType
 import com.iosdevlog.netassist.viewmodel.NetworkAssistantViewModel
@@ -16,11 +19,21 @@ fun NetworkAssistantScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var selectedTabIndex by remember { mutableStateOf(0) }
+    val focusManager = LocalFocusManager.current
     
     val tabs = listOf("UDP", "TCP Server", "TCP Client")
     val protocols = listOf(ProtocolType.UDP, ProtocolType.TCP_SERVER, ProtocolType.TCP_CLIENT)
     
-    Column(modifier = Modifier.fillMaxSize()) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null
+            ) {
+                focusManager.clearFocus()
+            }
+    ) {
         Text(
             text = "Network Assistant",
             style = MaterialTheme.typography.headlineMedium,
@@ -87,6 +100,14 @@ fun ProtocolContent(
     
     Spacer(modifier = Modifier.height(16.dp))
     
+    // Log view - moved before Send panel
+    DataLogView(
+        logEntries = uiState.logEntries,
+        modifier = Modifier.height(300.dp)
+    )
+    
+    Spacer(modifier = Modifier.height(16.dp))
+    
     // Send panel
     SendPanel(
         sendText = uiState.sendText,
@@ -113,14 +134,6 @@ fun ProtocolContent(
         onReceiveModeChange = { viewModel.updateReceiveMode(it) },
         receiveSettings = uiState.receiveSettings,
         onReceiveSettingsChange = { viewModel.updateReceiveSettings(it) }
-    )
-    
-    Spacer(modifier = Modifier.height(16.dp))
-    
-    // Log view
-    DataLogView(
-        logEntries = uiState.logEntries,
-        modifier = Modifier.height(300.dp)
     )
     
     Spacer(modifier = Modifier.height(8.dp))

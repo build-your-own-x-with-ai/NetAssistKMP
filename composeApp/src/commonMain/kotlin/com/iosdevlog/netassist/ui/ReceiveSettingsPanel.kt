@@ -51,7 +51,11 @@ fun ReceiveSettingsPanel(
                             containerColor = if (receiveMode == DataMode.ASCII) 
                                 MaterialTheme.colorScheme.primary 
                             else 
-                                MaterialTheme.colorScheme.surface
+                                MaterialTheme.colorScheme.surfaceVariant,
+                            contentColor = if (receiveMode == DataMode.ASCII)
+                                MaterialTheme.colorScheme.onPrimary
+                            else
+                                MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     ) {
                         Text("ASCII")
@@ -63,7 +67,11 @@ fun ReceiveSettingsPanel(
                             containerColor = if (receiveMode == DataMode.HEX) 
                                 MaterialTheme.colorScheme.primary 
                             else 
-                                MaterialTheme.colorScheme.surface
+                                MaterialTheme.colorScheme.surfaceVariant,
+                            contentColor = if (receiveMode == DataMode.HEX)
+                                MaterialTheme.colorScheme.onPrimary
+                            else
+                                MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     ) {
                         Text("HEX")

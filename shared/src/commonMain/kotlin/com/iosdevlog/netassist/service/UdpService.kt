@@ -65,9 +65,13 @@ class UdpService(
     }
     
     override suspend fun stop() {
+        // First close the socket to stop receiving
+        socket.close()
+        
+        // Then cancel the receive job
         receiveJob?.cancel()
         receiveJob = null
-        socket.close()
+        
         currentConfig = null
         _connectionState.value = ConnectionState.Disconnected
     }

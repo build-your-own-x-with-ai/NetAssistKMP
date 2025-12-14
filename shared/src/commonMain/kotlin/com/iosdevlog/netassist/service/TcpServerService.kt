@@ -46,37 +46,45 @@ class TcpServerService(
             acceptJob = serviceScope.launch {
                 try {
                     while (true) {
-                        val clientSocket = serverSocket.accept()
-                        val remoteAddr = clientSocket.getRemoteAddress()
-                        val clientId = "${remoteAddr?.address}:${remoteAddr?.port}"
-                        
-                        connectedClients[clientId] = clientSocket
-                        updateClientsList()
-                        
-                        // Start receiving from this client
-                        val clientJob = launch {
-                            clientSocket.receive()
-                                .catch { e ->
-                                    // Client disconnected or error
-                                    connectedClients.remove(clientId)
-                                    updateClientsList()
-                                }
-                                .collect { data ->
-                                    _receivedData.emit(
-                                        ReceivedData(
-                                            data = data,
-                                            sourceAddress = remoteAddr?.address ?: "unknown",
-                                            sourcePort = remoteAddr?.port ?: 0
+                        try {
+                            val clientSocket = serverSocket.accept()
+                            val remoteAddr = clientSocket.getRemoteAddress()
+                            val clientId = "${remoteAddr?.address}:${remoteAddr?.port}"
+                            
+                            connectedClients[clientId] = clientSocket
+                            updateClientsList()
+                            
+                            // Start receiving from this client
+                            val clientJob = launch {
+                                clientSocket.receive()
+                                    .catch { e ->
+                                        // Client disconnected or error
+                                        connectedClients.remove(clientId)
+                                        updateClientsList()
+                                    }
+                                    .collect { data ->
+                                        _receivedData.emit(
+                                            ReceivedData(
+                                                data = data,
+                                                sourceAddress = remoteAddr?.address ?: "unknown",
+                                                sourcePort = remoteAddr?.port ?: 0
+                                            )
                                         )
-                                    )
-                                }
+                                    }
+                            }
+                            clientJobs.add(clientJob)
+                        } catch (e: IllegalStateException) {
+                            // Server socket closed, exit loop
+                            break
                         }
-                        clientJobs.add(clientJob)
                     }
                 } catch (e: Exception) {
-                    _connectionState.value = ConnectionState.Error(
-                        e.message ?: "Error accepting connections"
-                    )
+                    // Only set error state if it's not a normal shutdown
+                    if (_connectionState.value !is ConnectionState.Disconnected) {
+                        _connectionState.value = ConnectionState.Error(
+                            e.message ?: "Error accepting connections"
+                        )
+                    }
                 }
             }
         } catch (e: Exception) {
@@ -88,17 +96,22 @@ class TcpServerService(
     }
     
     override suspend fun stop() {
+        // First close the server socket to stop accepting new connections
+        serverSocket.close()
+        
+        // Then cancel the accept job
         acceptJob?.cancel()
         acceptJob = null
         
+        // Cancel all client jobs
         clientJobs.forEach { it.cancel() }
         clientJobs.clear()
         
+        // Close all client connections
         connectedClients.values.forEach { it.close() }
         connectedClients.clear()
         updateClientsList()
         
-        serverSocket.close()
         _connectionState.value = ConnectionState.Disconnected
     }
     

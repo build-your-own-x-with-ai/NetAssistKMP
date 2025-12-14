@@ -85,6 +85,16 @@ class NetworkAssistantViewModel {
     fun startConnection() {
         viewModelScope.launch {
             try {
+                // Stop any existing connection first
+                if (currentService != null) {
+                    currentService?.stop()
+                    receiveJob?.cancel()
+                    receiveJob = null
+                    stateJob?.cancel()
+                    stateJob = null
+                    currentService = null
+                }
+                
                 val config = _uiState.value.config
                 
                 // Create appropriate service
@@ -183,10 +193,19 @@ class NetworkAssistantViewModel {
     fun stopConnection() {
         viewModelScope.launch {
             try {
-                receiveJob?.cancel()
-                stateJob?.cancel()
+                // Stop the service first (this will update connection state to Disconnected)
                 currentService?.stop()
+                
+                // Then cancel the jobs
+                receiveJob?.cancel()
+                receiveJob = null
+                stateJob?.cancel()
+                stateJob = null
+                
                 currentService = null
+                
+                // Manually update UI state to ensure it's disconnected
+                _uiState.update { it.copy(connectionState = ConnectionState.Disconnected) }
                 
                 logManager.addLogEntry(Direction.SYSTEM, "Connection stopped")
                 updateUiState()
@@ -195,6 +214,8 @@ class NetworkAssistantViewModel {
                     Direction.SYSTEM,
                     "Error stopping: ${e.message ?: "Unknown error"}"
                 )
+                // Ensure state is set to disconnected even on error
+                _uiState.update { it.copy(connectionState = ConnectionState.Disconnected) }
                 updateUiState()
             }
         }

@@ -48,7 +48,11 @@ fun SendPanel(
                             containerColor = if (sendMode == mode) 
                                 MaterialTheme.colorScheme.primary 
                             else 
-                                MaterialTheme.colorScheme.surface
+                                MaterialTheme.colorScheme.surfaceVariant,
+                            contentColor = if (sendMode == mode)
+                                MaterialTheme.colorScheme.onPrimary
+                            else
+                                MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     ) {
                         Text(mode.name)
