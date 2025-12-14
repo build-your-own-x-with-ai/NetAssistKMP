@@ -459,107 +459,107 @@
     - Run `git commit -m "build: add Kotest property testing framework"`
 
 - [ ] 17. Write remaining property-based tests
-  - [ ] 17.1 Write property test for UDP binding
+  - [x] 17.1 Write property test for UDP binding
     - **Property 4: UDP binding succeeds with valid configuration**
     - **Validates: Requirements 3.1**
 
-  - [ ] 17.2 Write property test for TCP Server listening
+  - [x] 17.2 Write property test for TCP Server listening
     - **Property 5: TCP Server listening succeeds with valid configuration**
     - **Validates: Requirements 3.2**
 
-  - [ ] 17.3 Write property test for TCP Client connection
+  - [x] 17.3 Write property test for TCP Client connection
     - **Property 6: TCP Client connection succeeds with reachable server**
     - **Validates: Requirements 3.3**
 
-  - [ ] 17.4 Write property test for resource cleanup
+  - [x] 17.4 Write property test for resource cleanup
     - **Property 7: Stop releases network resources**
     - **Validates: Requirements 3.4**
 
-  - [ ] 17.5 Write property test for connection failure logging
+  - [x] 17.5 Write property test for connection failure logging
     - **Property 8: Connection failures are logged**
     - **Validates: Requirements 3.5**
 
-  - [ ] 17.6 Write property test for protocol selection
+  - [x] 17.6 Write property test for protocol selection
     - **Property 1: Protocol selection updates configuration panel**
     - **Validates: Requirements 1.2**
 
-  - [ ] 17.7 Write property test for send button state
+  - [x] 17.7 Write property test for send button state
     - **Property 9: Send button enabled with active connection and data**
     - **Validates: Requirements 4.1**
 
-  - [ ] 17.8 Write property test for data transmission
+  - [x] 17.8 Write property test for data transmission
     - **Property 10: Data transmission occurs on send**
     - **Validates: Requirements 4.2**
 
-  - [ ] 17.9 Write property test for sent data logging
+  - [x] 17.9 Write property test for sent data logging
     - **Property 11: Sent data is logged with timestamp**
     - **Validates: Requirements 4.3, 6.2**
 
-  - [ ] 17.10 Write property test for received UDP data logging
+  - [x] 17.10 Write property test for received UDP data logging
     - **Property 14: Received UDP data is logged with timestamp**
     - **Validates: Requirements 5.1, 6.3**
 
-  - [ ] 17.11 Write property test for received TCP Server data logging
+  - [x] 17.11 Write property test for received TCP Server data logging
     - **Property 15: Received TCP Server data is logged with client address**
     - **Validates: Requirements 5.2, 6.3**
 
-  - [ ] 17.12 Write property test for received TCP Client data logging
+  - [x] 17.12 Write property test for received TCP Client data logging
     - **Property 16: Received TCP Client data is logged with timestamp**
     - **Validates: Requirements 5.3, 6.3**
 
-  - [ ] 17.13 Write property test for timestamp format
+  - [x] 17.13 Write property test for timestamp format
     - **Property 17: Timestamp format is consistent**
     - **Validates: Requirements 6.1**
 
-  - [ ] 17.14 Write property test for connection state logging
+  - [x] 17.14 Write property test for connection state logging
     - **Property 18: Connection state changes are logged**
     - **Validates: Requirements 6.4**
 
-  - [ ] 17.15 Write property test for log size bounding
+  - [x] 17.15 Write property test for log size bounding
     - **Property 19: Log size is bounded**
     - **Validates: Requirements 6.5**
 
-  - [ ] 17.16 Write property test for HEX display format
+  - [x] 17.16 Write property test for HEX display format
     - **Property 20: HEX display uses space-separated format**
     - **Validates: Requirements 7.2**
 
-  - [ ] 17.17 Write property test for log mode prefix
+  - [x] 17.17 Write property test for log mode prefix
     - **Property 21: Log mode prefix is added when enabled**
     - **Validates: Requirements 7.3**
 
-  - [ ] 17.18 Write property test for auto line break
+  - [x] 17.18 Write property test for auto line break
     - **Property 22: Auto line break adds newlines**
     - **Validates: Requirements 7.4**
 
-  - [ ] 17.19 Write property test for file logging
+  - [x] 17.19 Write property test for file logging
     - **Property 23: Received data is written to file when enabled**
     - **Validates: Requirements 7.5**
 
-  - [ ] 17.20 Write property test for file transmission
+  - [x] 17.20 Write property test for file transmission
     - **Property 24: File contents are transmitted when auto parse enabled**
     - **Validates: Requirements 8.3**
 
-  - [ ] 17.21 Write property test for CR+LF appending
+  - [x] 17.21 Write property test for CR+LF appending
     - **Property 25: CR+LF is appended when AT command mode enabled**
     - **Validates: Requirements 8.4**
 
-  - [ ] 17.22 Write property test for RX counter
+  - [x] 17.22 Write property test for RX counter
     - **Property 26: RX counter increments by received bytes**
     - **Validates: Requirements 9.1**
 
-  - [ ] 17.23 Write property test for TX counter
+  - [x] 17.23 Write property test for TX counter
     - **Property 27: TX counter increments by sent bytes**
     - **Validates: Requirements 9.2**
 
-  - [ ] 17.24 Write property test for statistics reset
+  - [x] 17.24 Write property test for statistics reset
     - **Property 28: Statistics reset zeros counters**
     - **Validates: Requirements 9.3**
 
-  - [ ] 17.25 Write property test for cross-platform functionality
+  - [x] 17.25 Write property test for cross-platform functionality
     - **Property 30: Core features work on all platforms**
     - **Validates: Requirements 10.1, 10.2, 10.3**
 
-  - [ ] 17.26 Commit changes to Git
+  - [-] 17.26 Commit changes to Git
     - Run `git add .`
     - Run `git commit -m "test: add comprehensive property-based tests"`
 
