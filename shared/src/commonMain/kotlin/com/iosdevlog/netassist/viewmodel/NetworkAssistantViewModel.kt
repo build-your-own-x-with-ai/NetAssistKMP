@@ -18,6 +18,7 @@ import com.iosdevlog.netassist.util.decodeAscii
 import com.iosdevlog.netassist.util.decodeHex
 import com.iosdevlog.netassist.util.encodeAscii
 import com.iosdevlog.netassist.util.encodeHex
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -28,6 +29,16 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class NetworkAssistantViewModel {
+    // 全局异常处理器
+    private val exceptionHandler = CoroutineExceptionHandler { _, exception ->
+        println("ViewModel caught exception: ${exception.message}")
+        exception.printStackTrace()
+        logManager.addLogEntry(
+            Direction.SYSTEM,
+            "Error: ${exception.message ?: "Unknown error"}"
+        )
+        updateUiState()
+    }
     private val _uiState = MutableStateFlow(NetworkAssistantUiState())
     val uiState: StateFlow<NetworkAssistantUiState> = _uiState.asStateFlow()
     
@@ -36,7 +47,7 @@ class NetworkAssistantViewModel {
     private var currentService: NetworkService? = null
     private var fileLogger: FileLogger? = null
     
-    private val viewModelScope = CoroutineScope(Dispatchers.Default)
+    private val viewModelScope = CoroutineScope(Dispatchers.Default + exceptionHandler)
     private var receiveJob: Job? = null
     private var stateJob: Job? = null
     
@@ -87,7 +98,11 @@ class NetworkAssistantViewModel {
             try {
                 // Stop any existing connection first
                 if (currentService != null) {
-                    currentService?.stop()
+                    try {
+                        currentService?.stop()
+                    } catch (e: Exception) {
+                        println("Error stopping existing service: ${e.message}")
+                    }
                     receiveJob?.cancel()
                     receiveJob = null
                     stateJob?.cancel()

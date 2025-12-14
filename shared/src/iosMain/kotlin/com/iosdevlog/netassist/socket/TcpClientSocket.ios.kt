@@ -64,37 +64,49 @@ actual class TcpClientSocket {
             throw IllegalStateException("Socket not connected")
         }
         
-        // Set socket to non-blocking mode
-        val flags = fcntl(socketFd, F_GETFL, 0)
-        fcntl(socketFd, F_SETFL, flags or O_NONBLOCK)
-        
-        var shouldContinue = true
-        while (isConnected && socketFd >= 0 && shouldContinue) {
-            withContext(Dispatchers.Default) {
-                val buffer = ByteArray(8192)
-                buffer.usePinned { pinned ->
-                    val received = recv(socketFd, pinned.addressOf(0), buffer.size.convert(), 0)
-                    
-                    if (received > 0) {
-                        val data = buffer.copyOfRange(0, received.toInt())
-                        emit(data)
-                    } else if (received == 0L) {
-                        // Connection closed by peer
-                        isConnected = false
-                        shouldContinue = false
-                    } else {
-                        val error = errno
-                        if (error != EAGAIN && error != EWOULDBLOCK) {
-                            // Real error occurred
-                            isConnected = false
-                            shouldContinue = false
-                        } else {
-                            // No data available, wait a bit
-                            kotlinx.coroutines.delay(10)
+        try {
+            // Set socket to non-blocking mode
+            val flags = fcntl(socketFd, F_GETFL, 0)
+            fcntl(socketFd, F_SETFL, flags or O_NONBLOCK)
+            
+            var shouldContinue = true
+            while (isConnected && socketFd >= 0 && shouldContinue) {
+                try {
+                    withContext(Dispatchers.Default) {
+                        val buffer = ByteArray(8192)
+                        buffer.usePinned { pinned ->
+                            val received = recv(socketFd, pinned.addressOf(0), buffer.size.convert(), 0)
+                            
+                            if (received > 0) {
+                                val data = buffer.copyOfRange(0, received.toInt())
+                                emit(data)
+                            } else if (received == 0L) {
+                                // Connection closed by peer
+                                isConnected = false
+                                shouldContinue = false
+                            } else {
+                                val error = errno
+                                if (error != EAGAIN && error != EWOULDBLOCK) {
+                                    // Real error occurred
+                                    isConnected = false
+                                    shouldContinue = false
+                                } else {
+                                    // No data available, wait a bit
+                                    kotlinx.coroutines.delay(10)
+                                }
+                            }
                         }
                     }
+                } catch (e: Exception) {
+                    // Log error but don't crash
+                    println("TcpClientSocket receive error: ${e.message}")
+                    isConnected = false
+                    shouldContinue = false
                 }
             }
+        } catch (e: Exception) {
+            println("TcpClientSocket receive setup error: ${e.message}")
+            throw e
         }
     }
     
